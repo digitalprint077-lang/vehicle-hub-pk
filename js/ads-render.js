@@ -2,11 +2,13 @@
   var cfg = window.SITE_ADS || window.PDTG_ADS || { enabled: false };
   if (!cfg.enabled || !cfg.client) return;
 
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cfg.client);
-  s.crossOrigin = 'anonymous';
-  document.head.appendChild(s);
+  if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cfg.client);
+    s.crossOrigin = 'anonymous';
+    document.head.appendChild(s);
+  }
 
   function fill(el, slotId) {
     if (!el || !slotId) return;
