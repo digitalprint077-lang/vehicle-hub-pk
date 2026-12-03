@@ -227,6 +227,7 @@
       var navToggle = document.getElementById('nav-toggle');
       if (mobileNav && mobileNav.classList.contains('open')) {
         mobileNav.classList.remove('open');
+        document.body.classList.remove('nav-open');
         if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
       }
     });
@@ -302,6 +303,7 @@
       var mobile = document.getElementById('mobile-nav');
       if (mobile && mobile.classList.contains('open')) {
         mobile.classList.remove('open');
+        document.body.classList.remove('nav-open');
         if (toggle) toggle.setAttribute('aria-expanded', 'false');
       }
 
@@ -314,18 +316,21 @@
   var toggle = document.getElementById('nav-toggle');
   var mobile = document.getElementById('mobile-nav');
   if (toggle && mobile) {
-    toggle.addEventListener('click', function () {
-      var open = mobile.classList.toggle('open');
+    function setMobileNav(open) {
+      mobile.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('nav-open', open);
+    }
+    toggle.addEventListener('click', function () {
+      setMobileNav(!mobile.classList.contains('open'));
     });
     mobile.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
-        // Keep menu open briefly so leave animation can play; page transition closes it.
-        if (prefersReducedMotion()) {
-          mobile.classList.remove('open');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
+        if (prefersReducedMotion()) setMobileNav(false);
       });
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 980 && mobile.classList.contains('open')) setMobileNav(false);
     });
   }
 
