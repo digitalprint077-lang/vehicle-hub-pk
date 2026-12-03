@@ -99,12 +99,10 @@ button { font: inherit; }
   flex: 0 0 auto;
   display: block;
   border-radius: 10px;
-  animation: pei-logo-spin 10s linear infinite;
-  transform-origin: center center;
-  will-change: transform;
 }
 .brand-link:hover .brand-mark {
-  animation-duration: 3.5s;
+  transform: rotate(-8deg);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
 }
 .hero-brand {
   display: inline-flex;
@@ -116,8 +114,7 @@ button { font: inherit; }
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  filter: drop-shadow(0 10px 20px rgba(8, 40, 38, 0.35));
-  animation-duration: 12s;
+  filter: drop-shadow(0 10px 20px rgba(8, 40, 38, 0.18));
 }
 .hero-brand h1 {
   margin: 0;
@@ -899,7 +896,7 @@ a.category-card:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: auto;
 }
 .province-badge {
   display: inline-block;
@@ -983,7 +980,7 @@ a.category-card:focus-visible {
 
 .home-hero {
   position: relative;
-  min-height: min(78vh, 680px);
+  min-height: 0;
   display: grid;
   align-items: center;
   color: #0f2418;
@@ -1006,22 +1003,32 @@ html[data-theme="dark"] .home-hero {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(120deg, rgba(241, 248, 243, 0.92) 0%, rgba(241, 248, 243, 0.55) 48%, transparent 72%),
+    linear-gradient(105deg, rgba(241, 248, 243, 0.97) 0%, rgba(241, 248, 243, 0.88) 42%, rgba(241, 248, 243, 0.45) 100%),
     url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=80") right center / cover no-repeat;
-  opacity: 0.45;
+  opacity: 0.7;
   animation: pei-hero-zoom 12s ease-out both;
 }
 html[data-theme="dark"] .home-hero-bg {
   background:
-    linear-gradient(120deg, rgba(15, 22, 18, 0.92) 0%, rgba(15, 22, 18, 0.65) 48%, transparent 72%),
+    linear-gradient(105deg, rgba(15, 22, 18, 0.96) 0%, rgba(15, 22, 18, 0.84) 46%, rgba(15, 22, 18, 0.4) 100%),
     url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=80") right center / cover no-repeat;
-  opacity: 0.35;
+  opacity: 0.85;
 }
 .home-hero-inner {
-  width: min(1200px, calc(100% - var(--pad-x) * 2));
+  width: min(1120px, calc(100% - var(--pad-x) * 2));
   margin: 0 auto;
-  padding: clamp(40px, 8vh, 72px) 0;
-  max-width: 720px;
+  padding: clamp(36px, 6vh, 64px) 0;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 400px);
+  gap: 28px 48px;
+  align-items: center;
+}
+.home-hero-copy { min-width: 0; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .home-hero .hero-kicker {
   display: inline-block;
@@ -1918,9 +1925,67 @@ a.btn.is-pressing {
 }
 .form-note { margin: 0; color: var(--muted); }
 
-.article a[target="_blank"]:not(.btn)::after,
+.article p a[target="_blank"]::after,
+.article li a[target="_blank"]::after,
+.article td a[target="_blank"]::after,
 .side-panel a[target="_blank"]::after {
   content: " \2197";
   font-size: 0.85em;
   white-space: nowrap;
+}
+
+.home-hero .hero-actions .btn {
+  margin: 0;
+}
+.home-hero .task-picker {
+  margin-top: 0;
+  max-width: none;
+  align-self: stretch;
+}
+.home-hero .task-picker .btn {
+  width: 100%;
+  margin: 0;
+  animation: none;
+}
+.task-picker select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--sea-deep) 50%),
+    linear-gradient(135deg, var(--sea-deep) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 52%,
+    calc(100% - 12px) 52%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+.category-card > .btn:first-of-type {
+  margin-top: auto;
+}
+.article a:not(.btn) {
+  text-underline-offset: 3px;
+}
+.article {
+  overflow-x: auto;
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 3px;
+}
+@media (max-width: 1180px) {
+  .nav-desktop > a,
+  .nav-drop-btn {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 860px) {
+  .home-hero-inner {
+    grid-template-columns: 1fr;
+    width: min(640px, calc(100% - var(--pad-x) * 2));
+  }
 }
