@@ -1029,17 +1029,29 @@ html[data-theme="dark"] .home-hero {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(105deg, rgba(241, 248, 243, 0.97) 0%, rgba(241, 248, 243, 0.88) 42%, rgba(241, 248, 243, 0.45) 100%),
-    url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=80") right center / cover no-repeat;
+  overflow: hidden;
+  pointer-events: none;
   opacity: 0.7;
   animation: pei-hero-zoom 12s ease-out both;
 }
+.home-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(241, 248, 243, 0.97) 0%, rgba(241, 248, 243, 0.88) 42%, rgba(241, 248, 243, 0.45) 100%);
+}
 html[data-theme="dark"] .home-hero-bg {
-  background:
-    linear-gradient(105deg, rgba(15, 22, 18, 0.96) 0%, rgba(15, 22, 18, 0.84) 46%, rgba(15, 22, 18, 0.4) 100%),
-    url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=80") right center / cover no-repeat;
   opacity: 0.85;
+}
+html[data-theme="dark"] .home-hero-bg::after {
+  background: linear-gradient(105deg, rgba(15, 22, 18, 0.96) 0%, rgba(15, 22, 18, 0.84) 46%, rgba(15, 22, 18, 0.4) 100%);
+}
+.home-hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
 }
 .home-hero-inner {
   width: min(1120px, calc(100% - var(--pad-x) * 2));

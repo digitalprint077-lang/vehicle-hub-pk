@@ -18,6 +18,7 @@
   <meta name="twitter:description" content="Excise and driving licence guides with official portal links across Pakistan.">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/site.css" as="style">
+  <link rel="preload" href="assets/hero-truck.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/logo-192.png">
@@ -148,7 +149,20 @@
   <main id="main">
 
   <section class="home-hero">
-    <div class="home-hero-bg" aria-hidden="true"></div>
+    <div class="home-hero-bg" aria-hidden="true">
+      <picture>
+        <source srcset="assets/hero-truck.webp" type="image/webp">
+        <img
+          class="home-hero-photo"
+          src="assets/hero-truck.jpg"
+          width="1400"
+          height="934"
+          alt=""
+          decoding="async"
+          fetchpriority="high"
+        >
+      </picture>
+    </div>
     <div class="home-hero-inner">
       <div class="home-hero-copy">
       <p class="hero-kicker">One window for Excise services</p>
@@ -383,8 +397,8 @@
     </div>
   </footer>
 
-  <script src="js/ads-config.js"></script>
-  <script src="js/ads-render.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/ads-config.js" defer></script>
+  <script src="js/ads-render.js" defer></script>
+  <script src="js/site.js" defer></script>
 </body>
 </html>
