@@ -3,6 +3,9 @@
   --ink-soft: #2d4638;
   --sea: #038b45;
   --sea-deep: #026b35;
+  --btn: #026b35;
+  --btn-ink: #ffffff;
+  --btn-hover: #014f27;
   --sand: #e8f6ee;
   --fog: #f1f8f3;
   --line: rgba(3, 139, 69, 0.14);
@@ -30,6 +33,9 @@ html[data-theme="dark"] {
   --ink-soft: #c5d0d8;
   --sea: #3ecf7a;
   --sea-deep: #7fd4a0;
+  --btn: #026b35;
+  --btn-ink: #ffffff;
+  --btn-hover: #015a2d;
   --sand: #14241b;
   --fog: #0f1612;
   --line: rgba(62, 207, 122, 0.16);
@@ -604,8 +610,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   min-height: 44px;
   padding: 0 16px;
   border-radius: 12px;
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   text-decoration: none;
   font-weight: 700;
   margin-right: 8px;
@@ -844,8 +850,8 @@ a.category-card:focus-visible {
   min-height: 42px;
   padding: 0 14px;
   border-radius: 12px;
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.92rem;
@@ -879,8 +885,8 @@ a.category-card:focus-visible {
   min-height: 42px;
   padding: 0 14px;
   border-radius: 12px;
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.92rem;
@@ -965,8 +971,8 @@ a.category-card:focus-visible {
   display: block;
 }
 .service-label {
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   text-align: center;
   padding: 16px 12px 14px;
   font-weight: 700;
@@ -1084,8 +1090,8 @@ html[data-theme="dark"] .home-hero-bg {
   border-radius: 14px;
   border: 0;
   cursor: pointer;
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   text-decoration: none;
   font-weight: 700;
   margin-right: 8px;
@@ -1096,7 +1102,7 @@ html[data-theme="dark"] .home-hero-bg {
 }
 .home-hero .btn:hover {
   transform: translateY(-2px);
-  background: var(--sea-deep);
+  background: var(--btn-hover);
 }
 .home-hero .btn.ghost {
   background: #fff;
@@ -1167,8 +1173,8 @@ html[data-theme="dark"] .home-hero .btn.ghost {
   min-height: 40px;
   padding: 0 14px;
   border-radius: 12px;
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   border: 1px solid transparent;
   text-decoration: none;
   font-weight: 700;
@@ -1295,26 +1301,22 @@ html[data-theme="dark"] .home-hero .btn.ghost {
 }
 .licence-links a:last-child,
 .licence-links a.licence-verify {
-  color: #fff;
-  background: var(--sea);
+  color: var(--btn-ink);
+  background: var(--btn);
   padding: 8px 14px;
   border-radius: 10px;
 }
 .licence-links a:last-child:hover,
 .licence-links a.licence-verify:hover {
-  color: #fff;
+  color: var(--btn-ink);
   transform: translateY(-1px);
-  background: var(--sea-deep);
+  background: var(--btn-hover);
 }
 .licence-links a:last-child.licence-verify {
-  background: var(--sea-deep);
+  background: var(--btn-hover);
 }
 .licence-links a:last-child:not(.licence-verify) {
-  background: var(--sea);
-}
-html[data-theme="dark"] .licence-links a:last-child,
-html[data-theme="dark"] .licence-links a.licence-verify {
-  color: #0b1518;
+  background: var(--btn);
 }
 @media (max-width: 700px) {
   .licence-row {
@@ -1351,13 +1353,10 @@ html[data-theme="dark"] .licence-links a.licence-verify {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   font-weight: 800;
   font-size: 0.95rem;
-}
-html[data-theme="dark"] .steps-list li::before {
-  color: #0b1518;
 }
 .steps-list strong {
   display: block;
@@ -1766,6 +1765,14 @@ a.btn {
 a.btn:hover {
   transform: translateY(-2px);
 }
+.province-card .btn:not(.ghost):hover,
+.category-card .btn:not(.ghost):hover,
+.cta-box .btn:not(.ghost):hover,
+.home-hero .btn:not(.ghost):hover,
+.district-portal-link:hover,
+a.btn:not(.ghost):hover {
+  background: var(--btn-hover);
+}
 .province-card .btn:active,
 .category-card .btn:active,
 .cta-box .btn:active,
@@ -1835,8 +1842,8 @@ a.btn.is-pressing {
   top: 8px;
   z-index: 80;
   transform: translateY(-140%);
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   text-decoration: none;
   font-weight: 700;
   padding: 10px 14px;
@@ -1911,12 +1918,12 @@ a.btn.is-pressing {
   padding: 0 16px;
   border: 0;
   border-radius: 12px;
-  background: var(--sea);
-  color: #fff;
+  background: var(--btn);
+  color: var(--btn-ink);
   font-weight: 700;
   cursor: pointer;
 }
-.contact-form .btn:hover { background: var(--sea-deep); }
+.contact-form .btn:hover { background: var(--btn-hover); }
 .contact-preview {
   margin: 0;
   padding: 14px;
