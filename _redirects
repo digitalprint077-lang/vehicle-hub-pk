@@ -1,0 +1,4 @@
+# Cloudflare Pages is case-sensitive; Google asks for /ads.txt lowercase.
+/Ads.txt /ads.txt 301
+/ADS.TXT /ads.txt 301
+/ads.TXT /ads.txt 301
