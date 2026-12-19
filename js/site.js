@@ -153,10 +153,15 @@
   function markActiveNav() {
     var current = normalizePath(window.location.pathname);
     var isHome = current === '/' || /\/index\.html$/i.test(window.location.pathname);
-    var isLicence =
-      /\/driving-licence(?:\.html)?$/i.test(window.location.pathname);
-    var isExcise =
-      /\/guides\//i.test(window.location.pathname) && !isLicence;
+    var pathName = window.location.pathname;
+    var isLicence = /\/driving-licence(?:\.html)?$/i.test(pathName);
+    var isProvince =
+      /\/(?:provinces|punjab-excise|sindh-excise|kpk-excise|islamabad-excise|balochistan-excise|gilgit-excise|districts)(?:\.html)?$/i.test(pathName);
+    var isService =
+      /\/(?:provinces|vehicle-verification|token-tax|smart-card|e-challan)(?:\.html)?$/i.test(pathName);
+    var isGuide =
+      /\/(?:driving-licence|vehicle-verification|token-tax|smart-card|e-challan|districts)(?:\.html)?$/i.test(pathName) ||
+      /\/how-it-works(?:\.html)?$/i.test(pathName);
 
     document
       .querySelectorAll('.nav-desktop a, .mobile-nav a')
@@ -203,8 +208,10 @@
       var hasActive = !!drop.querySelector('a.is-active, a[aria-current="page"]');
       var kind = (drop.getAttribute('data-menu') || '').toLowerCase();
       if (!hasActive) {
-        if (kind === 'excise' && isExcise) hasActive = true;
+        if (kind === 'services' && isService) hasActive = true;
+        if (kind === 'provinces' && isProvince) hasActive = true;
         if (kind === 'licence' && isLicence) hasActive = true;
+        if (kind === 'guides' && isGuide) hasActive = true;
       }
       drop.classList.toggle('has-active', hasActive);
     });
@@ -399,7 +406,7 @@
       });
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 980 && mobile.classList.contains('open')) setMobileNav(false);
+      if (window.innerWidth > 1120 && mobile.classList.contains('open')) setMobileNav(false);
     });
   }
 
