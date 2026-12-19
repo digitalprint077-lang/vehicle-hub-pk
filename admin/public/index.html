@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in | Vehicle Hub PK Admin</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/theme.js"></script>
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <p class="eyebrow">Vehicle Hub PK</p>
+    <h1>Administration</h1>
+    <p class="lead" id="auth-lead">Sign in with an authorized staff account. Public pages are managed separately and are not edited from this screen.</p>
+
+    <form id="login-form" class="stack">
+      <label>Email
+        <input name="email" type="email" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required minlength="12">
+      </label>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <form id="totp-form" class="stack hidden">
+      <p class="lead">Enter the 6-digit code from the Owner authenticator, or a recovery code.</p>
+      <label>Authentication code
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9">
+      </label>
+      <label>Recovery code
+        <input name="recoveryCode" autocomplete="off">
+      </label>
+      <button type="submit">Verify</button>
+    </form>
+
+    <form id="enroll-form" class="stack hidden">
+      <p class="lead">Owner accounts must use two-factor authentication before the dashboard opens.</p>
+      <p>Add this key to an authenticator app:</p>
+      <code id="totp-secret"></code>
+      <label>Authentication code
+        <input name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="6">
+      </label>
+      <button type="submit">Confirm authenticator</button>
+    </form>
+
+    <div id="recovery-box" class="hidden">
+      <p>Store these recovery codes somewhere private. Each code works once.</p>
+      <ul id="recovery-list"></ul>
+      <button type="button" id="continue-dashboard">Open dashboard</button>
+    </div>
+
+    <p id="auth-error" class="error" role="alert"></p>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>
