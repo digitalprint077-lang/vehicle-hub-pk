@@ -2,8 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "vehicle-hub-pk",
   "compatibility_date": "2026-08-04",
+  "build": {
+    "command": "bash scripts/build-public-site.sh"
+  },
   "assets": {
-    "directory": ".",
+    "directory": "./dist",
     "not_found_handling": "404-page"
   },
   "observability": {
