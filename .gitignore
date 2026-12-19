@@ -1,3 +1,6 @@
+# Generated public deploy directory. Built by scripts/build-public-site.sh.
+dist/
+
 # Dependencies
 node_modules/
 

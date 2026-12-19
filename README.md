@@ -2,15 +2,19 @@
 
 Public guides and official Excise portal links for Pakistan.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-1. Open [Cloudflare Dashboard → Workers & Pages](https://dash.cloudflare.com/) → **Create** → **Pages** → **Connect to Git**
-2. Select repo: `digitalprint077-lang/vehicle-hub-pk`
-3. Build settings:
-   - Framework preset: **None**
-   - Build command: *(leave empty)*
-   - Build output directory: `/`
-4. Deploy → attach your custom domain under **Custom domains**
+Publish `dist/` only. Do not set the Worker assets directory to the repository root.
+
+1. In the Worker **Settings → Build**, set:
+   - Build command: `bash scripts/build-public-site.sh`
+   - Deploy command: `npx wrangler deploy`
+   - Root directory: `/` or leave empty
+2. `wrangler.jsonc` already points `assets.directory` at `./dist`.
+3. The build copies HTML, CSS, JavaScript, images, fonts, `ads.txt`, `robots.txt`, `sitemap.xml`, `_headers`, and `_redirects` into `dist/`.
+4. Git metadata, `README.md`, `SITE.txt`, and `wrangler.jsonc` stay outside `dist/` and must not be uploaded.
+
+Workers Builds does not use the Wrangler `build.command` as its dashboard build command. Keep the dashboard build command set, or the deploy will fail because `dist/` is generated and not committed.
 
 ## Related
 

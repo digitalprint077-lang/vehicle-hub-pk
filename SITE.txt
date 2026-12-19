@@ -1,8 +1,9 @@
 VEHICLE HUB PK — PUBLIC SITE
 ============================
 
-Deploy this repository root to Cloudflare Pages/Workers.
-Attach your new Vehicle Hub domain as the custom domain.
+Publish the generated dist/ directory, not the repository root.
+Build it with: bash scripts/build-public-site.sh
+Attach the Vehicle Hub domain as the custom domain.
 
 Login / QR permit pages are NOT in this repo.
 They remain on pdtg-transport-punjab.com (punjab-route-permit).

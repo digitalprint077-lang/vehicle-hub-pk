@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7023406601971230" crossorigin="anonymous"></script>
   <title>Vehicle Hub PK | Excise Guides & Official Portals</title>
   <meta name="description" content="Vehicle Hub PK — free Pakistan guides for vehicle verification, token tax, e-smart cards, e-challan, driving licences, and official Excise portals by province.">
   <meta name="theme-color" content="#038b45">
-  <link rel="canonical" href="https://vehicle-hub-pk.pages.dev/">
+  <link rel="canonical" href="https://vehiclehubpk.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vehicle Hub PK | Excise Guides & Official Portals">
   <meta property="og:description" content="Free Pakistan guides for Excise services, vehicle verification, token tax, and driving licence portals by province.">
-  <meta property="og:url" content="https://vehicle-hub-pk.pages.dev/">
-  <meta property="og:image" content="https://vehicle-hub-pk.pages.dev/assets/logo-192.png">
+  <meta property="og:url" content="https://vehiclehubpk.com/">
+  <meta property="og:image" content="https://vehiclehubpk.com/assets/logo-192.png">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:url" content="https://vehiclehubpk.com/">
   <meta name="twitter:title" content="Vehicle Hub PK">
   <meta name="twitter:description" content="Excise and driving licence guides with official portal links across Pakistan.">
+  <meta name="twitter:image" content="https://vehiclehubpk.com/assets/logo-192.png">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/site.css" as="style">
-  <link rel="preload" href="assets/hero-truck.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/hero-truck.webp" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/hero-truck-800.webp 800w, assets/hero-truck.webp 1400w" imagesizes="100vw">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/logo-192.png">
@@ -26,39 +27,73 @@
     (function () {
       try {
         var t = localStorage.getItem('pei-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
         document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
+  <link rel="preconnect" href="https://bauval.org" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://vehiclehubpk.com/#organization",
+        "name": "Vehicle Hub PK",
+        "url": "https://vehiclehubpk.com/",
+        "logo": "https://vehiclehubpk.com/assets/logo-192.png",
+        "description": "Independent guides and official Excise portal links for vehicle owners in Pakistan."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://vehiclehubpk.com/#website",
+        "name": "Vehicle Hub PK",
+        "url": "https://vehiclehubpk.com/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://vehiclehubpk.com/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="./"><img class="brand-mark" src="assets/logo.svg" width="36" height="36" alt="Vehicle Hub PK"><span>Vehicle Hub PK</span></a>
-                  <nav class="nav-desktop">
+                  <nav class="nav-desktop" aria-label="Primary">
         <a href="./">Home</a>
-        <div class="nav-dropdown" data-menu="excise">
+        <div class="nav-dropdown" data-menu="services">
           <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-            Excise services <span class="nav-drop-caret" aria-hidden="true"></span>
+            Vehicle services <span class="nav-drop-caret" aria-hidden="true"></span>
           </button>
           <div class="nav-drop-menu">
-            <div class="nav-drop-label">Provinces</div>
-            <a href="guides/provinces.html">All Excise services</a>
-            <a href="guides/punjab-excise.html">Punjab Excise</a>
-            <a href="guides/sindh-excise.html">Sindh Excise</a>
-            <a href="guides/kpk-excise.html">KPK Excise</a>
-            <a href="guides/islamabad-excise.html">Islamabad Excise</a>
-            <a href="guides/balochistan-excise.html">Balochistan Excise</a>
-            <a href="guides/gilgit-excise.html">Gilgit Excise</a>
-            <div class="nav-drop-label">Guides</div>
+            <a href="guides/provinces.html">All vehicle services</a>
             <a href="guides/vehicle-verification.html">Vehicle verification</a>
             <a href="guides/token-tax.html">Token tax</a>
             <a href="guides/smart-card.html">Smart card</a>
             <a href="guides/e-challan.html">E-Challan</a>
-            <a href="guides/districts.html">District directory</a>
+          </div>
+        </div>
+        <div class="nav-dropdown" data-menu="provinces">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+            Provinces <span class="nav-drop-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav-drop-menu">
+            <a href="guides/provinces.html">All provinces</a>
+            <a href="guides/punjab-excise.html">Punjab</a>
+            <a href="guides/sindh-excise.html">Sindh</a>
+            <a href="guides/kpk-excise.html">Khyber Pakhtunkhwa</a>
+            <a href="guides/islamabad-excise.html">Islamabad</a>
+            <a href="guides/balochistan-excise.html">Balochistan</a>
+            <a href="guides/gilgit-excise.html">Gilgit-Baltistan</a>
+            <a href="guides/districts.html">Azad Kashmir districts</a>
           </div>
         </div>
         <div class="nav-dropdown" data-menu="licence">
@@ -75,7 +110,7 @@
             <a href="https://dls.gos.pk/online-verification.html" target="_blank" rel="noopener noreferrer">Sindh verify</a>
             <a href="guides/driving-licence.html#islamabad">Islamabad ITP</a>
             <a href="https://dlims.islamabadpolice.gov.pk/verify-license-information" target="_blank" rel="noopener noreferrer">Islamabad verify</a>
-            <a href="guides/driving-licence.html#kpk">KPK Dastak</a>
+            <a href="guides/driving-licence.html#kpk">KPK licence</a>
             <a href="https://dastakappecitizenkp.pk/" target="_blank" rel="noopener noreferrer">KPK verify</a>
             <a href="guides/driving-licence.html#balochistan">Balochistan QTP</a>
             <a href="https://qtp.gob.pk/driving/verfication" target="_blank" rel="noopener noreferrer">Balochistan verify</a>
@@ -83,67 +118,99 @@
             <a href="https://dlmis.gbp.gov.pk/verify/" target="_blank" rel="noopener noreferrer">Gilgit verify</a>
           </div>
         </div>
-        <a href="how-it-works.html">How it works</a>
-        <a href="about.html">About us</a>
-        <a href="contact.html">Contact</a>
+        <div class="nav-dropdown" data-menu="guides">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+            Guides <span class="nav-drop-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav-drop-menu">
+            <a href="guides/driving-licence.html">Driving licence</a>
+            <a href="guides/vehicle-verification.html">Vehicle verification</a>
+            <a href="guides/token-tax.html">Token tax</a>
+            <a href="guides/e-challan.html">E-Challan</a>
+            <a href="guides/smart-card.html">Smart card</a>
+            <a href="guides/districts.html">District directory</a>
+            <a href="./how-it-works.html">How it works</a>
+          </div>
+        </div>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
       </nav>
       <div class="header-actions">
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
       </div>
     </div>
             <nav class="mobile-nav" id="mobile-nav">
-      <a href="./">Home</a>
-      <div class="nav-dropdown" data-menu="excise">
-        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-          Excise services <span class="nav-drop-caret" aria-hidden="true"></span>
-        </button>
-        <div class="nav-drop-menu">
-          <div class="nav-drop-label">Provinces</div>
-          <a href="guides/provinces.html">All Excise services</a>
-          <a href="guides/punjab-excise.html">Punjab Excise</a>
-          <a href="guides/sindh-excise.html">Sindh Excise</a>
-          <a href="guides/kpk-excise.html">KPK Excise</a>
-          <a href="guides/islamabad-excise.html">Islamabad Excise</a>
-          <a href="guides/balochistan-excise.html">Balochistan Excise</a>
-          <a href="guides/gilgit-excise.html">Gilgit Excise</a>
-          <div class="nav-drop-label">Guides</div>
-          <a href="guides/vehicle-verification.html">Vehicle verification</a>
-          <a href="guides/token-tax.html">Token tax</a>
-          <a href="guides/smart-card.html">Smart card</a>
-          <a href="guides/e-challan.html">E-Challan</a>
-          <a href="guides/districts.html">District directory</a>
+        <a href="./">Home</a>
+        <div class="nav-dropdown" data-menu="services">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+            Vehicle services <span class="nav-drop-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav-drop-menu">
+            <a href="guides/provinces.html">All vehicle services</a>
+            <a href="guides/vehicle-verification.html">Vehicle verification</a>
+            <a href="guides/token-tax.html">Token tax</a>
+            <a href="guides/smart-card.html">Smart card</a>
+            <a href="guides/e-challan.html">E-Challan</a>
+          </div>
         </div>
-      </div>
-      <div class="nav-dropdown" data-menu="licence">
-        <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-          Driving licence <span class="nav-drop-caret" aria-hidden="true"></span>
-        </button>
-        <div class="nav-drop-menu">
-          <a href="guides/driving-licence.html">All licence portals</a>
-          <a href="guides/driving-licence.html#verify">Verify a licence</a>
-          <div class="nav-drop-label">By region</div>
-          <a href="guides/driving-licence.html#punjab">Punjab DLIMS</a>
-          <a href="https://dlims.punjab.gov.pk/verify" target="_blank" rel="noopener noreferrer">Punjab verify</a>
-          <a href="guides/driving-licence.html#sindh">Sindh DLS</a>
-          <a href="https://dls.gos.pk/online-verification.html" target="_blank" rel="noopener noreferrer">Sindh verify</a>
-          <a href="guides/driving-licence.html#islamabad">Islamabad ITP</a>
-          <a href="https://dlims.islamabadpolice.gov.pk/verify-license-information" target="_blank" rel="noopener noreferrer">Islamabad verify</a>
-          <a href="guides/driving-licence.html#kpk">KPK Dastak</a>
-          <a href="https://dastakappecitizenkp.pk/" target="_blank" rel="noopener noreferrer">KPK verify</a>
+        <div class="nav-dropdown" data-menu="provinces">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+            Provinces <span class="nav-drop-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav-drop-menu">
+            <a href="guides/provinces.html">All provinces</a>
+            <a href="guides/punjab-excise.html">Punjab</a>
+            <a href="guides/sindh-excise.html">Sindh</a>
+            <a href="guides/kpk-excise.html">Khyber Pakhtunkhwa</a>
+            <a href="guides/islamabad-excise.html">Islamabad</a>
+            <a href="guides/balochistan-excise.html">Balochistan</a>
+            <a href="guides/gilgit-excise.html">Gilgit-Baltistan</a>
+            <a href="guides/districts.html">Azad Kashmir districts</a>
+          </div>
+        </div>
+        <div class="nav-dropdown" data-menu="licence">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+            Driving licence <span class="nav-drop-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav-drop-menu">
+            <a href="guides/driving-licence.html">All licence portals</a>
+            <a href="guides/driving-licence.html#verify">Verify a licence</a>
+            <div class="nav-drop-label">By region</div>
+            <a href="guides/driving-licence.html#punjab">Punjab DLIMS</a>
+            <a href="https://dlims.punjab.gov.pk/verify" target="_blank" rel="noopener noreferrer">Punjab verify</a>
+            <a href="guides/driving-licence.html#sindh">Sindh DLS</a>
+            <a href="https://dls.gos.pk/online-verification.html" target="_blank" rel="noopener noreferrer">Sindh verify</a>
+            <a href="guides/driving-licence.html#islamabad">Islamabad ITP</a>
+            <a href="https://dlims.islamabadpolice.gov.pk/verify-license-information" target="_blank" rel="noopener noreferrer">Islamabad verify</a>
+            <a href="guides/driving-licence.html#kpk">KPK licence</a>
+            <a href="https://dastakappecitizenkp.pk/" target="_blank" rel="noopener noreferrer">KPK verify</a>
             <a href="guides/driving-licence.html#balochistan">Balochistan QTP</a>
             <a href="https://qtp.gob.pk/driving/verfication" target="_blank" rel="noopener noreferrer">Balochistan verify</a>
             <a href="guides/driving-licence.html#gilgit">Gilgit DLMIS</a>
             <a href="https://dlmis.gbp.gov.pk/verify/" target="_blank" rel="noopener noreferrer">Gilgit verify</a>
           </div>
         </div>
-        <a href="how-it-works.html">How it works</a>
-      <a href="about.html">About us</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+        <div class="nav-dropdown" data-menu="guides">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+            Guides <span class="nav-drop-caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav-drop-menu">
+            <a href="guides/driving-licence.html">Driving licence</a>
+            <a href="guides/vehicle-verification.html">Vehicle verification</a>
+            <a href="guides/token-tax.html">Token tax</a>
+            <a href="guides/e-challan.html">E-Challan</a>
+            <a href="guides/smart-card.html">Smart card</a>
+            <a href="guides/districts.html">District directory</a>
+            <a href="./how-it-works.html">How it works</a>
+          </div>
+        </div>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
   </header>
 
   <main id="main">
@@ -151,7 +218,7 @@
   <section class="home-hero">
     <div class="home-hero-bg" aria-hidden="true">
       <picture>
-        <source srcset="assets/hero-truck.webp" type="image/webp">
+        <source srcset="assets/hero-truck-800.webp 800w, assets/hero-truck.webp 1400w" sizes="100vw" type="image/webp">
         <img
           class="home-hero-photo"
           src="assets/hero-truck.jpg"
@@ -165,21 +232,17 @@
     </div>
     <div class="home-hero-inner">
       <div class="home-hero-copy">
-      <p class="hero-kicker">One window for Excise services</p>
-      <div class="hero-brand">
-        <img class="brand-mark" src="assets/logo.svg" width="56" height="56" alt="">
-        <h1>Vehicle Hub PK</h1>
+        <p class="hero-kicker">Official Excise guides for Pakistan</p>
+        <h1>Find the official vehicle service for your province</h1>
+        <p>Choose a region and a task. Vehicle Hub PK shows the matching guide and the official portal already listed on this site. Azad Kashmir districts are in the directory only; this site does not list an Azad Kashmir Excise portal.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#service-finder">Find a service</a>
+          <a class="btn ghost" href="guides/provinces.html">Browse provinces</a>
+        </div>
       </div>
-      <p class="hero-sub">Just a click away</p>
-      <p>Browse official Excise portals by province — Punjab, Sindh, KPK, Islamabad, Balochistan, and Gilgit — with clear guides for verification, taxes, smart cards, and more.</p>
-      <div class="hero-actions">
-        <a class="btn" href="guides/provinces.html">Browse services</a>
-        <a class="btn ghost" href="how-it-works.html">How it works</a>
-      </div>
-      </div>
-      <form class="task-picker" id="task-picker" action="guides/provinces.html">
-        <p class="task-picker-title">Find the official page</p>
-        <label>Where is it registered?
+      <form class="service-finder" id="service-finder" action="guides/provinces.html">
+        <p class="service-finder-title">Vehicle services search</p>
+        <label>Province or region
           <select name="region" required>
             <option value="">Choose a region</option>
             <option value="punjab">Punjab</option>
@@ -188,11 +251,12 @@
             <option value="islamabad">Islamabad</option>
             <option value="balochistan">Balochistan</option>
             <option value="gilgit">Gilgit-Baltistan</option>
+            <option value="ajk">Azad Kashmir</option>
           </select>
         </label>
-        <label>What do you need?
+        <label>Vehicle service
           <select name="task" required>
-            <option value="">Choose a task</option>
+            <option value="">Choose a service</option>
             <option value="verify">Verify a vehicle</option>
             <option value="tax">Token tax or pay dues</option>
             <option value="licence">Verify a driving licence</option>
@@ -200,162 +264,261 @@
             <option value="card">Smart card status</option>
           </select>
         </label>
-        <button class="btn" type="submit">Open guide</button>
+        <label class="finder-category" id="finder-category-wrap" hidden>
+          Vehicle category
+          <select name="category">
+            <option value="">Any category</option>
+            <option value="motorcycle">Motorcycle</option>
+            <option value="car">Car</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Show guides and official links</button>
+        <div class="finder-results" id="finder-results" hidden aria-live="polite"></div>
+        <noscript>
+          <p class="form-note">JavaScript is off. Open the province list to choose a guide.</p>
+        </noscript>
       </form>
     </div>
   </section>
 
   <div class="ad-slot ad-top" data-ad="top">Advertisement</div>
 
-  <div class="page-wrap">
-    <div>
-      <article class="article">
-        <h2>Explore available services</h2>
-        <p class="lead">Pick your province or region below, then open the official portal for the service you need.</p>
+  <div class="home-sections">
+    <section class="home-section" aria-labelledby="popular-services-title">
+      <div class="section-heading">
+        <p class="page-kicker">Services</p>
+        <h2 id="popular-services-title">Popular services</h2>
+        <p>Start with the guide for the check you need, then open the official portal for the registration region.</p>
+      </div>
+      <div class="service-card-grid">
+        <a class="service-tile" href="guides/vehicle-verification.html">
+          <span class="service-tile-kicker">Ownership</span>
+          <strong>Vehicle verification</strong>
+          <span>Confirm the official record before you buy or transfer.</span>
+        </a>
+        <a class="service-tile" href="guides/token-tax.html">
+          <span class="service-tile-kicker">Tax</span>
+          <strong>Token tax</strong>
+          <span>Check dues and the official payment links listed for each region.</span>
+        </a>
+        <a class="service-tile" href="guides/smart-card.html">
+          <span class="service-tile-kicker">Registration</span>
+          <strong>Smart card</strong>
+          <span>Punjab tracking, plus what other regions currently publish.</span>
+        </a>
+        <a class="service-tile" href="guides/e-challan.html">
+          <span class="service-tile-kicker">Fines</span>
+          <strong>E-Challan</strong>
+          <span>Unpaid fines that can block a Punjab transfer, plus regional notes.</span>
+        </a>
+        <a class="service-tile" href="guides/driving-licence.html">
+          <span class="service-tile-kicker">Licence</span>
+          <strong>Driving licence</strong>
+          <span>Apply, verify, or track on the official portal for the issuing region.</span>
+        </a>
+        <a class="service-tile" href="guides/districts.html">
+          <span class="service-tile-kicker">Directory</span>
+          <strong>District directory</strong>
+          <span>District names and plate codes. Vehicle checks stay on the provincial portal.</span>
+        </a>
+      </div>
+    </section>
 
-        <div class="province-grid">
-          <div class="province-card">
-            <div class="province-card-top">
-              <span class="theme-logo">
+    <section class="home-section" aria-labelledby="province-title">
+      <div class="section-heading">
+        <p class="page-kicker">Regions</p>
+        <h2 id="province-title">Choose a province or region</h2>
+        <p>Excise records are separate by province and ICT. Use the portal that matches the vehicle’s registration.</p>
+      </div>
+      <div class="province-grid">
+        <article class="province-card">
+          <div class="province-card-top">
+            <img class="province-logo" src="assets/provinces/punjab.svg" width="64" height="64" alt="Government of Punjab logo">
+            <span class="province-badge">Punjab</span>
+          </div>
+          <h3>Punjab Excise</h3>
+          <p>MTMIS verification, e-smart card, tracking, e-Pay payments, and route permit.</p>
+          <div class="province-actions">
+            <a class="btn" href="guides/punjab-excise.html">Open category</a>
+            <a class="btn ghost" href="https://mtmis.excise.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
+            <a class="btn ghost card-open" href="https://pdtg-transport.punjab.gov.pk/route-permit" target="_blank" rel="noopener noreferrer">Route Permit</a>
+          </div>
+        </article>
+        <article class="province-card">
+          <div class="province-card-top">
+            <img class="province-logo" src="assets/provinces/sindh.svg" width="64" height="64" alt="Government of Sindh logo">
+            <span class="province-badge">Sindh</span>
+          </div>
+          <h3>Sindh Excise</h3>
+          <p>Vehicle verification, CNIC search, number plate check, and tax tools.</p>
+          <div class="province-actions">
+            <a class="btn" href="guides/sindh-excise.html">Open category</a>
+            <a class="btn ghost card-open" href="https://excise.gos.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
+          </div>
+        </article>
+        <article class="province-card">
+          <div class="province-card-top">
+            <span class="theme-logo">
               <img class="province-logo logo-light" src="assets/provinces/kpk.png" width="64" height="64" alt="Dastak KP logo">
               <img class="province-logo logo-dark" src="assets/provinces/kpk-dark.png" width="64" height="64" alt="">
             </span>
-              <span class="province-badge">KPK</span>
-            </div>
-            <h3>KPK / Dastak</h3>
-            <p>Driving licence verify and track on the KPK citizen portal. The Dastak home is arms licensing, not a vehicle-ownership search.</p>
-            <div class="province-actions">
-              <a class="btn" href="guides/kpk-excise.html">Open category</a>
-              <a class="btn ghost card-open" href="https://dastakappecitizenkp.pk/" target="_blank" rel="noopener noreferrer">Licence portal</a>
-            </div>
+            <span class="province-badge">KPK</span>
           </div>
-          <div class="province-card">
-            <div class="province-card-top">
-              <img class="province-logo" src="assets/provinces/sindh.svg" width="64" height="64" alt="Government of Sindh logo">
-              <span class="province-badge">Sindh</span>
-            </div>
-            <h3>Sindh Excise</h3>
-            <p>Vehicle verification, CNIC search, number plate check, and tax tools.</p>
-            <div class="province-actions">
-              <a class="btn" href="guides/sindh-excise.html">Open category</a>
-              <a class="btn ghost card-open" href="https://excise.gos.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
-            </div>
+          <h3>Khyber Pakhtunkhwa</h3>
+          <p>Driving licence verify and track on the KPK citizen portal. This site does not list a KPK vehicle-ownership search.</p>
+          <div class="province-actions">
+            <a class="btn" href="guides/kpk-excise.html">Open category</a>
+            <a class="btn ghost card-open" href="https://dastakappecitizenkp.pk/" target="_blank" rel="noopener noreferrer">Licence portal</a>
           </div>
-          <div class="province-card">
-            <div class="province-card-top">
-              <img class="province-logo" src="assets/provinces/balochistan.png" width="64" height="64" alt="Balochistan Excise logo">
-              <span class="province-badge">Balochistan</span>
-            </div>
-            <h3>Balochistan Excise</h3>
-            <p>Online vehicle verification, tax payment, number plate check, and tax rates.</p>
-            <div class="province-actions">
-              <a class="btn" href="guides/balochistan-excise.html">Open category</a>
-              <a class="btn ghost card-open" href="https://excise.balochistan.gov.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
-            </div>
+        </article>
+        <article class="province-card">
+          <div class="province-card-top">
+            <img class="province-logo" src="assets/provinces/islamabad.svg" width="64" height="64" alt="State emblem of Pakistan">
+            <span class="province-badge">Islamabad</span>
           </div>
-          <div class="province-card">
-            <div class="province-card-top">
-              <img class="province-logo" src="assets/provinces/punjab.svg" width="64" height="64" alt="Government of Punjab logo">
-              <span class="province-badge">Punjab</span>
-            </div>
-            <h3>Punjab Excise</h3>
-            <p>MTMIS verification, e-smart card, tracking, e-Pay payments, and route permit.</p>
-            <div class="province-actions">
-              <a class="btn" href="guides/punjab-excise.html">Open category</a>
-              <a class="btn ghost" href="https://mtmis.excise.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
-              <a class="btn ghost card-open" href="https://pdtg-transport.punjab.gov.pk/route-permit" target="_blank" rel="noopener noreferrer">Route Permit</a>
-            </div>
+          <h3>Islamabad Excise</h3>
+          <p>Vehicle detail check, registration/transfer, smart card status, and challan tools.</p>
+          <div class="province-actions">
+            <a class="btn" href="guides/islamabad-excise.html">Open category</a>
+            <a class="btn ghost card-open" href="https://islamabadexcise.gov.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
           </div>
-          <div class="province-card">
-            <div class="province-card-top">
-              <img class="province-logo" src="assets/provinces/islamabad.svg" width="64" height="64" alt="State emblem of Pakistan">
-              <span class="province-badge">Islamabad</span>
-            </div>
-            <h3>Islamabad Excise</h3>
-            <p>Vehicle detail check, registration/transfer, smart card status, and challan tools.</p>
-            <div class="province-actions">
-              <a class="btn" href="guides/islamabad-excise.html">Open category</a>
-              <a class="btn ghost card-open" href="https://islamabadexcise.gov.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
-            </div>
+        </article>
+        <article class="province-card">
+          <div class="province-card-top">
+            <img class="province-logo" src="assets/provinces/balochistan.png" width="64" height="64" alt="Balochistan Excise logo">
+            <span class="province-badge">Balochistan</span>
           </div>
-          <div class="province-card">
-            <div class="province-card-top">
-              <img class="province-logo" src="assets/provinces/gilgit.png" width="64" height="64" alt="Gilgit Excise logo">
-              <span class="province-badge">Gilgit</span>
-            </div>
-            <h3>Gilgit Excise</h3>
-            <p>GB Excise portal for motor vehicle registration, vehicle search, and token tax.</p>
-            <div class="province-actions">
-              <a class="btn" href="guides/gilgit-excise.html">Open category</a>
-              <a class="btn ghost card-open" href="https://gbexcise.gov.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
-            </div>
+          <h3>Balochistan Excise</h3>
+          <p>Online vehicle verification, tax payment, number plate check, and tax rates.</p>
+          <div class="province-actions">
+            <a class="btn" href="guides/balochistan-excise.html">Open category</a>
+            <a class="btn ghost card-open" href="https://excise.balochistan.gov.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
           </div>
-        </div>
-
-        <div class="ad-slot ad-inarticle" data-ad="inarticle">Advertisement</div>
-
-        <h2>Popular guides</h2>
-        <ul>
-          <li><a href="guides/driving-licence.html"><strong>Driving licence by province</strong></a> — official portals for Punjab, Sindh, Islamabad, KPK, Balochistan, and Gilgit-Baltistan.</li>
-          <li><a href="guides/vehicle-verification.html"><strong>Vehicle verification</strong></a> — Punjab MTMIS steps, plus Sindh, Islamabad, Balochistan, and Gilgit.</li>
-          <li><a href="guides/token-tax.html"><strong>Token tax</strong></a> — Punjab checks, and the official pay links listed for other regions.</li>
-          <li><a href="guides/e-challan.html"><strong>E-Challan</strong></a> — unpaid fines that can block a Punjab transfer, plus regional notes.</li>
-          <li><a href="guides/districts.html"><strong>Punjab district Excise offices</strong></a> — find local office contacts when online tools are not enough.</li>
-        </ul>
-
-        <h2>Checks that prevent bad deals</h2>
-        <p>Before buying a used vehicle, confirm ownership on the official Excise portal for that province, match engine and chassis numbers on the vehicle, and clear token tax / e-challan questions early.</p>
-
-        <div class="cta-box">
-          <strong>Open an official vehicle check</strong>
-          <p>Pick the Excise portal that matches the registration — then run ownership / tax tools there.</p>
-          <a class="btn" href="https://mtmis.excise.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Punjab MTMIS</a>
-          <a class="btn ghost" href="https://excise.gos.pk/" target="_blank" rel="noopener noreferrer">Sindh Excise</a>
-          <a class="btn ghost" href="https://islamabadexcise.gov.pk/" target="_blank" rel="noopener noreferrer">Islamabad Excise</a>
-          <a class="btn ghost" href="guides/provinces.html">All provinces</a>
-        </div>
-
-        <h2>Disclaimer</h2>
-        <p>Vehicle Hub PK publishes independent guides and links to official services. It is not a substitute for Excise offices or government portals. Always confirm payments and ownership on official websites.</p>
-      </article>
-    </div>
-
-    <aside class="sidebar">
-      <div class="ad-slot ad-sidebar" data-ad="sidebar">Advertisement</div>
-      <div class="side-panel">
-        <h3>Quick links</h3>
-        <a href="guides/provinces.html">All services</a>
-        <a href="how-it-works.html">How it works</a>
-        <a href="guides/punjab-excise.html">Punjab Excise</a>
-        <a href="guides/sindh-excise.html">Sindh Excise</a>
-        <a href="guides/kpk-excise.html">KPK Excise</a>
-        <a href="guides/islamabad-excise.html">Islamabad Excise</a>
-        <a href="guides/balochistan-excise.html">Balochistan Excise</a>
-        <a href="guides/gilgit-excise.html">Gilgit Excise</a>
-        <a href="https://mtmis.excise.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Official MTMIS</a>
-        <a href="https://excise.gos.pk/" target="_blank" rel="noopener noreferrer">Sindh portal</a>
-        <a href="https://dastak.kp.gov.pk/" target="_blank" rel="noopener noreferrer">KPK Dastak</a>
-        <a href="https://islamabadexcise.gov.pk/" target="_blank" rel="noopener noreferrer">Islamabad portal</a>
-        <a href="https://excise.balochistan.gov.pk/" target="_blank" rel="noopener noreferrer">Balochistan portal</a>
-        <a href="https://gbexcise.gov.pk/" target="_blank" rel="noopener noreferrer">Gilgit portal</a>
-        <a href="guides/driving-licence.html">Driving licence</a>
-        <a href="guides/vehicle-verification.html">Verification guide</a>
-        <a href="guides/token-tax.html">Token tax guide</a>
-        <a href="guides/e-challan.html">E-Challan guide</a>
+        </article>
+        <article class="province-card">
+          <div class="province-card-top">
+            <img class="province-logo" src="assets/provinces/gilgit.png" width="64" height="64" alt="Gilgit Excise logo">
+            <span class="province-badge">Gilgit</span>
+          </div>
+          <h3>Gilgit-Baltistan</h3>
+          <p>GB Excise portal for motor vehicle registration, vehicle search, and token tax.</p>
+          <div class="province-actions">
+            <a class="btn" href="guides/gilgit-excise.html">Open category</a>
+            <a class="btn ghost card-open" href="https://gbexcise.gov.pk/" target="_blank" rel="noopener noreferrer">Visit</a>
+          </div>
+        </article>
+        <article class="province-card">
+          <div class="province-card-top">
+            <span class="province-mark" aria-hidden="true">AJK</span>
+            <span class="province-badge">Azad Kashmir</span>
+          </div>
+          <h3>Azad Kashmir</h3>
+          <p>District names and plate codes are listed in the directory. This site does not list an Azad Kashmir Excise portal.</p>
+          <div class="province-actions">
+            <a class="btn" href="guides/districts.html">Open directory</a>
+          </div>
+        </article>
       </div>
-      <div class="side-panel">
-        <h3>Site</h3>
-        <a href="about.html">About us</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy policy</a>
+    </section>
+
+    <div class="ad-slot ad-inarticle" data-ad="inarticle">Advertisement</div>
+
+    <section class="home-section" aria-labelledby="guides-title">
+      <div class="section-heading">
+        <p class="page-kicker">Guides</p>
+        <h2 id="guides-title">Popular vehicle guides</h2>
+        <p>Each guide uses the official links already published on this site.</p>
       </div>
-      <div class="ad-slot ad-sidebar" data-ad="sidebar">Advertisement</div>
-    </aside>
+      <div class="guide-list">
+        <a class="guide-row" href="guides/driving-licence.html">
+          <strong>Driving licence by province</strong>
+          <span>Official portals for Punjab, Sindh, Islamabad, KPK, Balochistan, and Gilgit-Baltistan.</span>
+        </a>
+        <a class="guide-row" href="guides/vehicle-verification.html">
+          <strong>Vehicle verification</strong>
+          <span>Punjab MTMIS steps, plus Sindh, Islamabad, Balochistan, and Gilgit.</span>
+        </a>
+        <a class="guide-row" href="guides/token-tax.html">
+          <strong>Token tax</strong>
+          <span>Punjab checks, and the official pay links listed for other regions.</span>
+        </a>
+        <a class="guide-row" href="guides/e-challan.html">
+          <strong>E-Challan</strong>
+          <span>Unpaid fines that can block a Punjab transfer, plus regional notes.</span>
+        </a>
+        <a class="guide-row" href="guides/districts.html">
+          <strong>District directory</strong>
+          <span>District names and plate codes for Punjab, Sindh, KPK, Islamabad, Balochistan, Azad Kashmir, and Gilgit-Baltistan.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="how-title">
+      <div class="section-heading">
+        <p class="page-kicker">How it works</p>
+        <h2 id="how-title">How Vehicle Hub PK works</h2>
+        <p>A short path from a vehicle check to the official Excise portal for that registration.</p>
+      </div>
+      <ol class="how-grid">
+        <li>
+          <span>1</span>
+          <strong>Pick your region</strong>
+          <p>Start with the province or ICT that matches the vehicle’s registration.</p>
+        </li>
+        <li>
+          <span>2</span>
+          <strong>Choose the service</strong>
+          <p>Open the guide for verification, token tax, smart card, challan, or driving licence.</p>
+        </li>
+        <li>
+          <span>3</span>
+          <strong>Check on the government site</strong>
+          <p>The result comes from the official portal. Vehicle Hub PK only explains the steps and lists the link.</p>
+        </li>
+        <li>
+          <span>4</span>
+          <strong>Confirm before you buy</strong>
+          <p>Match engine and chassis numbers, and clear tax or challan questions early.</p>
+        </li>
+      </ol>
+      <p class="section-more"><a href="how-it-works.html">Read the full how-it-works guide</a></p>
+    </section>
+
+    <section class="home-section" aria-labelledby="notice-title">
+      <div class="section-heading">
+        <p class="page-kicker">Notes</p>
+        <h2 id="notice-title">Important announcements</h2>
+      </div>
+      <div class="notice-grid">
+        <article class="notice-card">
+          <h3>Khyber Pakhtunkhwa</h3>
+          <p>This site lists KPK driving-licence verify and track links. It does not list a KPK vehicle-ownership search.</p>
+          <a href="guides/kpk-excise.html">KPK licence and Excise links</a>
+        </article>
+        <article class="notice-card">
+          <h3>Azad Kashmir</h3>
+          <p>Azad Kashmir districts are listed for plate and name lookup only. This site does not list an Azad Kashmir Excise portal.</p>
+          <a href="guides/districts.html">Open the district directory</a>
+        </article>
+        <article class="notice-card">
+          <h3>Used-vehicle checks</h3>
+          <p>Before buying, confirm ownership on the official Excise portal for that province, match engine and chassis numbers, and clear token tax or e-challan questions early.</p>
+          <a href="guides/vehicle-verification.html">Verification guide</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust-panel" aria-labelledby="trust-title">
+      <h2 id="trust-title">Trust and official portals</h2>
+      <p>Vehicle Hub PK publishes independent guides and links to official services. It is not a substitute for Excise offices or government portals. Always confirm payments and ownership on official websites.</p>
+      <p>Vehicle Hub PK is not a government website. Use only the official portals linked from the matching province page.</p>
+    </section>
   </div>
 
   <div class="ad-slot ad-footer" data-ad="footer">Advertisement</div>
 
   </main>
+
 
   <footer class="site-footer">
     <div class="site-footer-inner">
@@ -369,22 +532,29 @@
         </div>
         <div class="footer-cols">
           <div class="footer-col">
-            <h3>Explore</h3>
-            <a href="./">Home</a>
-            <a href="guides/provinces.html">Excise services</a>
+            <h3>Services</h3>
+            <a href="guides/provinces.html">Vehicle services</a>
+            <a href="guides/vehicle-verification.html">Verification</a>
+            <a href="guides/token-tax.html">Token tax</a>
+            <a href="guides/smart-card.html">Smart card</a>
+            <a href="guides/e-challan.html">E-Challan</a>
             <a href="guides/driving-licence.html">Driving licence</a>
-            <a href="how-it-works.html">How it works</a>
+          </div>
+          <div class="footer-col">
+            <h3>Provinces</h3>
+            <a href="guides/punjab-excise.html">Punjab</a>
+            <a href="guides/sindh-excise.html">Sindh</a>
+            <a href="guides/kpk-excise.html">Khyber Pakhtunkhwa</a>
+            <a href="guides/islamabad-excise.html">Islamabad</a>
+            <a href="guides/balochistan-excise.html">Balochistan</a>
+            <a href="guides/gilgit-excise.html">Gilgit-Baltistan</a>
+            <a href="guides/districts.html">Azad Kashmir districts</a>
           </div>
           <div class="footer-col">
             <h3>Guides</h3>
-            <a href="guides/driving-licence.html">Driving licence</a>
-            <a href="guides/vehicle-verification.html">Verification</a>
-            <a href="guides/token-tax.html">Token tax</a>
-            <a href="guides/e-challan.html">E-Challan</a>
-          </div>
-          <div class="footer-col">
-            <h3>Company</h3>
-            <a href="about.html">About us</a>
+            <a href="guides/districts.html">District directory</a>
+            <a href="how-it-works.html">How it works</a>
+            <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
             <a href="privacy.html">Privacy</a>
           </div>
@@ -400,5 +570,6 @@
   <script src="js/ads-config.js" defer></script>
   <script src="js/ads-render.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="js/service-finder.js" defer></script>
 </body>
 </html>

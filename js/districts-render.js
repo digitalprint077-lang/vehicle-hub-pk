@@ -61,6 +61,9 @@
       html += '<section class="district-province" id="districts-' + items[0].provinceSlug + '">';
       html += '<div class="district-province-head">';
       html += '<h2>' + province + '</h2>';
+      if (province === 'Azad Kashmir') {
+        html += '<p class="district-province-note">Directory only. This site does not list an Azad Kashmir Excise portal.</p>';
+      }
       html += '<span class="district-province-count">' + items.length + ' districts</span>';
       var portal = items[0].portal || portalFallback[province];
       if (portal) {
