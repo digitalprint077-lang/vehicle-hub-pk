@@ -158,9 +158,9 @@
     var isProvince =
       /\/(?:provinces|punjab-excise|sindh-excise|kpk-excise|islamabad-excise|balochistan-excise|gilgit-excise|districts)(?:\.html)?$/i.test(pathName);
     var isService =
-      /\/(?:provinces|vehicle-verification|token-tax|smart-card|e-challan)(?:\.html)?$/i.test(pathName);
+      /\/(?:provinces|vehicle-verification|token-tax|smart-card|e-challan|ownership-transfer|buyer-checklist|vehicle-documents|cost-calculator)(?:\.html)?$/i.test(pathName);
     var isGuide =
-      /\/(?:driving-licence|vehicle-verification|token-tax|smart-card|e-challan|districts)(?:\.html)?$/i.test(pathName) ||
+      /\/(?:driving-licence|vehicle-verification|token-tax|smart-card|e-challan|districts|ownership-transfer|buyer-checklist|vehicle-documents|cost-calculator)(?:\.html)?$/i.test(pathName) ||
       /\/how-it-works(?:\.html)?$/i.test(pathName);
 
     document
