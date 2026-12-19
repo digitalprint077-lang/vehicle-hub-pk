@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#038b45">
   <title>E-Challan Checks by Region | Vehicle Hub PK</title>
-  <meta name="description" content="How to check unpaid challans in Punjab and Islamabad, and which official page to use for Balochistan, Sindh, Gilgit-Baltistan, and KPK.">
+  <meta name="description" content="How to check and pay traffic challans on official portals by region, and what to do if a challan looks incorrect.">
   <link rel="canonical" href="https://vehiclehubpk.com/guides/e-challan">
   <meta property="og:type" content="website">
   <meta property="og:title" content="E-Challan Checks by Region | Vehicle Hub PK">
-  <meta property="og:description" content="How to check unpaid challans in Punjab and Islamabad, and which official page to use for Balochistan, Sindh, Gilgit-Baltistan, and KPK.">
+  <meta property="og:description" content="How to check and pay traffic challans on official portals by region, and what to do if a challan looks incorrect.">
   <meta property="og:url" content="https://vehiclehubpk.com/guides/e-challan">
   <meta property="og:image" content="https://vehiclehubpk.com/assets/logo-192.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:url" content="https://vehiclehubpk.com/guides/e-challan">
   <meta name="twitter:title" content="E-Challan Checks by Region | Vehicle Hub PK">
-  <meta name="twitter:description" content="How to check unpaid challans in Punjab and Islamabad, and which official page to use for Balochistan, Sindh, Gilgit-Baltistan, and KPK.">
+  <meta name="twitter:description" content="How to check and pay traffic challans on official portals by region, and what to do if a challan looks incorrect.">
   <meta name="twitter:image" content="https://vehiclehubpk.com/assets/logo-192.png">
   <link rel="preload" href="../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../css/site.css" as="style">
+  <link rel="preload" href="../css/site.css?v=20261219p3" as="style">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/logo-192.png">
-      <script>
+  <script>
     (function () {
       try {
         var t = localStorage.getItem('pei-theme');
@@ -33,20 +33,27 @@
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
+      try {
+        if (localStorage.getItem('pei-lang') === 'ur') {
+          document.documentElement.lang = 'ur';
+          document.documentElement.dir = 'rtl';
+        }
+      } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://bauval.org" crossorigin>
-  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/site.css?v=20261219p3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vehiclehubpk.com/"},{"@type":"ListItem","position":2,"name":"E-Challan Checks by Region","item":"https://vehiclehubpk.com/guides/e-challan"}]}
 </script>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-link" href="../"><img class="brand-mark" src="../assets/logo.svg" width="36" height="36" alt="Vehicle Hub PK"><span>Vehicle Hub PK</span></a>
-                  <nav class="nav-desktop" aria-label="Primary">
+      <nav class="nav-desktop" aria-label="Primary">
         <a href="../">Home</a>
         <div class="nav-dropdown" data-menu="services">
           <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
@@ -56,6 +63,10 @@
             <a href="provinces.html">All vehicle services</a>
             <a href="vehicle-verification.html">Vehicle verification</a>
             <a href="token-tax.html">Token tax</a>
+            <a href="ownership-transfer.html">Ownership transfer</a>
+            <a href="buyer-checklist.html">Buyer checklist</a>
+            <a href="vehicle-documents.html">Vehicle documents</a>
+            <a href="cost-calculator.html">Cost calculator</a>
             <a href="smart-card.html">Smart card</a>
             <a href="e-challan.html">E-Challan</a>
           </div>
@@ -105,6 +116,10 @@
             <a href="driving-licence.html">Driving licence</a>
             <a href="vehicle-verification.html">Vehicle verification</a>
             <a href="token-tax.html">Token tax</a>
+            <a href="ownership-transfer.html">Ownership transfer</a>
+            <a href="buyer-checklist.html">Buyer checklist</a>
+            <a href="vehicle-documents.html">Vehicle documents</a>
+            <a href="cost-calculator.html">Cost calculator</a>
             <a href="e-challan.html">E-Challan</a>
             <a href="smart-card.html">Smart card</a>
             <a href="districts.html">District directory</a>
@@ -115,6 +130,7 @@
         <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
+      <button class="lang-toggle" type="button" aria-pressed="false" aria-label="Switch to Urdu" title="اردو">اردو</button>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -122,7 +138,7 @@
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
       </div>
     </div>
-            <nav class="mobile-nav" id="mobile-nav">
+    <nav class="mobile-nav" id="mobile-nav">
         <a href="../">Home</a>
         <div class="nav-dropdown" data-menu="services">
           <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
@@ -132,6 +148,10 @@
             <a href="provinces.html">All vehicle services</a>
             <a href="vehicle-verification.html">Vehicle verification</a>
             <a href="token-tax.html">Token tax</a>
+            <a href="ownership-transfer.html">Ownership transfer</a>
+            <a href="buyer-checklist.html">Buyer checklist</a>
+            <a href="vehicle-documents.html">Vehicle documents</a>
+            <a href="cost-calculator.html">Cost calculator</a>
             <a href="smart-card.html">Smart card</a>
             <a href="e-challan.html">E-Challan</a>
           </div>
@@ -181,6 +201,10 @@
             <a href="driving-licence.html">Driving licence</a>
             <a href="vehicle-verification.html">Vehicle verification</a>
             <a href="token-tax.html">Token tax</a>
+            <a href="ownership-transfer.html">Ownership transfer</a>
+            <a href="buyer-checklist.html">Buyer checklist</a>
+            <a href="vehicle-documents.html">Vehicle documents</a>
+            <a href="cost-calculator.html">Cost calculator</a>
             <a href="e-challan.html">E-Challan</a>
             <a href="smart-card.html">Smart card</a>
             <a href="districts.html">District directory</a>
@@ -193,86 +217,108 @@
   </header>
 
   <main id="main">
-
+  <p class="lang-note" id="lang-legal-note" hidden>Guide text about fees, tax, and legal steps stays in English until a verified Urdu version is published.</p>
   <div class="ad-slot ad-top" data-ad="top">Advertisement</div>
-
   <div class="page-wrap">
     <article class="article">
-      <p class="page-kicker">Vehicle Hub PK</p>
-      <h1>E-Challan Checks by Region</h1>
-      <p class="lead">Camera-based traffic challans in major Punjab cities can sit unpaid against a registration number. Clearing them early avoids transfer delays.</p>
 
-      <h2 id="punjab">Why e-challans matter in deals</h2>
-      <p>Unpaid fines can block or complicate ownership transfer. A vehicle that looks clean on paper may still have camera tickets in Lahore, Rawalpindi, Multan, Faisalabad, or other covered areas.</p>
+      <p class="page-kicker">Traffic fines</p>
+      <h1>E-Challan Checks by Region</h1>
+      <p class="lead">A traffic challan is a fine recorded against a vehicle or licence by the traffic authority. This guide explains how to check and pay on official portals. It does not look up a challan for you.</p>
+      <p class="verified-note">Last verified: 19 December 2026. Vehicle Hub PK does not operate a challan verification service.</p>
+      <nav class="region-jump" aria-label="Regions">
+        <a href="#punjab">Punjab</a>
+        <a href="#sindh">Sindh</a>
+        <a href="#kpk">Khyber Pakhtunkhwa</a>
+        <a href="#islamabad">Islamabad</a>
+        <a href="#balochistan">Balochistan</a>
+        <a href="#gilgit">Gilgit-Baltistan</a>
+      </nav>
+
+      <h2>How to check a challan</h2>
+      <ol>
+        <li>Use the registration number exactly as printed, including any official format the portal asks for.</li>
+        <li>Open only the official challan or traffic page for the city or region that issued the fine.</li>
+        <li>Read the date, place, amount, and vehicle details on that official result.</li>
+        <li>Save a copy of the official result with the vehicle file.</li>
+      </ol>
+      <p>Unpaid camera challans can complicate a sale or transfer. Check them before you buy. Also verify ownership separately. A challan result is not an ownership certificate.</p>
 
       <div class="ad-slot ad-inarticle" data-ad="inarticle">Advertisement</div>
 
-      <h2>Practical checklist</h2>
+      <h2>How to pay a fine</h2>
       <ol>
-        <li>Ask the seller for the registration number and run official challan portals used in Punjab cities.</li>
-        <li>Pay outstanding tickets through official options such as <a href="https://epay.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">e-Pay Punjab</a>.</li>
-        <li>Save receipts with the deal file.</li>
-        <li>Still run MTMIS ownership verification before money changes hands.</li>
+        <li>Pay only through the channel named on the official challan page or the official payment portal.</li>
+        <li>In Punjab, listed payment uses <a href="https://epay.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">e-Pay Punjab</a>.</li>
+        <li>Keep the payment receipt.</li>
+        <li>Check the official challan page again after the payment has had time to post.</li>
+      </ol>
+      <p>Do not send fine money to a private “agent” account.</p>
+
+      <h2 id="punjab">Punjab</h2>
+      <p>Camera challans in covered Punjab cities can sit against a registration number. Pay through the official path, often e-Pay Punjab, after you confirm the ticket on the official challan service used for that city.</p>
+      <p>This site does not host a Punjab challan search. Use the official city or e-Pay channel, then recheck the vehicle on <a href="https://mtmis.excise.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">MTMIS</a> before transfer.</p>
+
+      <h2 id="islamabad">Islamabad</h2>
+      <ol>
+        <li>Start from <a href="https://islamabadexcise.gov.pk/" target="_blank" rel="noopener noreferrer">islamabadexcise.gov.pk</a>.</li>
+        <li>Open the challan tool already listed for Islamabad: <a href="http://58.65.189.226:8080/DSonline/Public/VEH/CHDETAIL/REQCHALLAN.php" target="_blank" rel="noopener noreferrer">challan verification</a>.</li>
+        <li>Pay only by the method that official service shows.</li>
       </ol>
 
-      <h2>E-challan vs MTMIS</h2>
-      <table>
-        <thead><tr><th>Check</th><th>Main question answered</th></tr></thead>
-        <tbody>
-          <tr><td>E-Challan</td><td>Are there unpaid traffic fines?</td></tr>
-          <tr><td>MTMIS</td><td>Who owns the vehicle and what is the tax trail?</td></tr>
-        </tbody>
-      </table>
+      <h2 id="balochistan">Balochistan</h2>
+      <p>Quetta Traffic Police publishes digital services at <a href="https://qtp.gob.pk/" target="_blank" rel="noopener noreferrer">qtp.gob.pk</a>. This site does not list a separate Balochistan camera-challan payment link.</p>
 
-      <h2>What to do if tickets show up</h2>
-      <ol>
-        <li>Confirm the registration number is correct — mistyped plates cause false alarms.</li>
-        <li>Note ticket city, date, and amount from the official challan tool only.</li>
-        <li>Pay via <a href="https://epay.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">e-Pay Punjab</a> or the payment path shown on that official portal.</li>
-        <li>Agree in writing who pays before transfer if the seller will clear dues after booking.</li>
-      </ol>
-      <h2>Challan checks outside Punjab</h2>
-      <p>These notes use only the official addresses already listed on this site. Where a region has no challan URL here, the page says so.</p>
-      <h3 id="islamabad">Islamabad</h3>
-      <ol>
-        <li>Open the challan tool listed by Islamabad Excise: <a href="http://58.65.189.226:8080/DSonline/Public/VEH/CHDETAIL/REQCHALLAN.php" target="_blank" rel="noopener noreferrer">challan verification</a>.</li>
-        <li>Start from <a href="https://islamabadexcise.gov.pk/" target="_blank" rel="noopener noreferrer">islamabadexcise.gov.pk</a> so you are on the department’s own service list. Details are also on <a href="islamabad-excise.html">Islamabad Excise</a>.</li>
-      </ol>
-      <h3 id="balochistan">Balochistan</h3>
-      <p>Quetta Traffic Police publishes digital services at <a href="https://qtp.gob.pk/" target="_blank" rel="noopener noreferrer">qtp.gob.pk</a>. This site does not list a separate Balochistan camera-challan pay link. Use that traffic portal for police services, and <a href="https://etanb.com/vehicle-verification/" target="_blank" rel="noopener noreferrer">Excise vehicle verification</a> for ownership.</p>
-      <h3 id="sindh">Sindh</h3>
-      <p>This site does not list a Sindh traffic e-challan URL. Vehicle and tax checks stay on <a href="https://excise.gos.pk/" target="_blank" rel="noopener noreferrer">excise.gos.pk</a>. See <a href="sindh-excise.html">Sindh Excise</a>.</p>
-      <h3 id="gilgit">Gilgit-Baltistan</h3>
+      <h2 id="sindh">Sindh</h2>
+      <p>This site does not list a Sindh traffic e-challan URL. Ask the issuing traffic office which official page to use. Vehicle and tax checks stay on <a href="https://excise.gos.pk/" target="_blank" rel="noopener noreferrer">excise.gos.pk</a>.</p>
+
+      <h2 id="gilgit">Gilgit-Baltistan</h2>
       <p>No GB challan tool is listed here. Vehicle search is on <a href="https://gbexcise.gov.pk/vehicle-search/" target="_blank" rel="noopener noreferrer">gbexcise.gov.pk/vehicle-search</a>.</p>
-      <h3 id="kpk">Khyber Pakhtunkhwa</h3>
-      <p>No KPK e-challan URL is listed here. Driving-licence checks use <a href="https://dastakappecitizenkp.pk/" target="_blank" rel="noopener noreferrer">dastakappecitizenkp.pk</a>.</p>
 
-      <div class="cta-box">
-        <strong>Pay challans online</strong>
-        <p>Use the official Punjab e-Pay portal for payments.</p>
-        <a class="btn" href="https://epay.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Open e-Pay Punjab</a>
-        <a class="btn ghost" href="https://mtmis.excise.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Official MTMIS</a>
+      <h2 id="kpk">Khyber Pakhtunkhwa</h2>
+      <p>No KPK e-challan URL is listed here. Driving-licence checks use <a href="https://dastakappecitizenkp.pk/" target="_blank" rel="noopener noreferrer">dastakappecitizenkp.pk</a>. That licence page is not a challan search.</p>
+
+      <h2>If a challan looks incorrect</h2>
+      <ol>
+        <li>Check that the registration number, date, and place on the official result match the vehicle.</li>
+        <li>Compare the vehicle with the registration papers if the challan names the wrong vehicle.</li>
+        <li>Keep the official screenshot or receipt. Do not pay a second time until the official page shows the status.</li>
+        <li>Contact the traffic authority that issued the challan, using the contact published on that authority’s official site.</li>
+        <li>If the amount or vehicle is wrong, ask that authority how to dispute it. Vehicle Hub PK cannot cancel or correct a challan.</li>
+      </ol>
+
+      <h2>E-challan and the Excise record</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Check</th><th>Main question</th></tr></thead>
+          <tbody>
+            <tr><td>Challan check</td><td>Are there unpaid traffic fines on the official traffic record?</td></tr>
+            <tr><td>Excise verification</td><td>Who is the recorded owner, and what does the registration record show?</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <h2>FAQ</h2>
-      <h3>Can unpaid e-challans block transfer?</h3>
-      <p>They often delay or complicate transfer / deal completion. Clear them early or document who will pay.</p>
-      <h3>Is e-Pay the only place to pay?</h3>
-      <p>Use whatever official channel the challan portal lists (often e-Pay Punjab). Avoid private “settlement” accounts.</p>
+      <div class="cta-box">
+        <strong>Use the official payment channel</strong>
+        <p>For Punjab payments already listed on this site, use e-Pay Punjab.</p>
+        <a class="btn" href="https://epay.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Open e-Pay Punjab</a>
+        <a class="btn ghost" href="buyer-checklist.html">Buyer checklist</a>
+      </div>
+
     </article>
     <aside class="sidebar">
       <div class="ad-slot ad-sidebar" data-ad="sidebar">Advertisement</div>
       <div class="side-panel">
-        <h3>Related topics</h3>
-        <a href="https://epay.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">e-Pay Punjab</a>
-        <a href="vehicle-verification.html">Vehicle verification</a>
+        <h3>Related tools</h3>
         <a href="token-tax.html">Token tax</a>
-        <a href="smart-card.html">Smart card</a>
-        <a href="https://mtmis.excise.punjab.gov.pk/" target="_blank" rel="noopener noreferrer">Official MTMIS</a>
+        <a href="ownership-transfer.html">Ownership transfer</a>
+        <a href="buyer-checklist.html">Buyer checklist</a>
+        <a href="vehicle-documents.html">Vehicle documents</a>
+        <a href="cost-calculator.html">Cost calculator</a>
+        <a href="e-challan.html">E-Challan</a>
       </div>
     </aside>
   </div>
-
   <div class="ad-slot ad-footer" data-ad="footer">Advertisement</div>
   </main>
 
@@ -292,6 +338,9 @@
             <a href="provinces.html">Vehicle services</a>
             <a href="vehicle-verification.html">Verification</a>
             <a href="token-tax.html">Token tax</a>
+            <a href="ownership-transfer.html">Ownership transfer</a>
+            <a href="buyer-checklist.html">Buyer checklist</a>
+            <a href="cost-calculator.html">Cost calculator</a>
             <a href="smart-card.html">Smart card</a>
             <a href="e-challan.html">E-Challan</a>
             <a href="driving-licence.html">Driving licence</a>
@@ -308,6 +357,7 @@
           </div>
           <div class="footer-col">
             <h3>Guides</h3>
+            <a href="vehicle-documents.html">Vehicle documents</a>
             <a href="districts.html">District directory</a>
             <a href="../how-it-works.html">How it works</a>
             <a href="../about.html">About</a>
@@ -322,8 +372,9 @@
       </div>
     </div>
   </footer>
-  <script src="../js/ads-config.js" defer></script>
-  <script src="../js/ads-render.js" defer></script>
-  <script src="../js/site.js" defer></script>
+  <script src="../js/ads-config.js?v=20261219p3" defer></script>
+  <script src="../js/ads-render.js?v=20261219p3" defer></script>
+  <script src="../js/lang.js?v=20261219p3" defer></script>
+  <script src="../js/site.js?v=20261219p3" defer></script>
 </body>
 </html>
