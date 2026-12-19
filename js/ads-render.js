@@ -11,6 +11,7 @@
     if (document.querySelector('script[src="' + src + '"]')) return null;
     var s = document.createElement('script');
     s.src = src;
+    s.async = true;
     s.setAttribute('data-cfasync', 'false');
     if (attrs) {
       Object.keys(attrs).forEach(function (k) {
