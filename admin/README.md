@@ -17,7 +17,9 @@ npx wrangler d1 migrations apply vehicle-hub-pk-admin --local
 npx wrangler dev --local --port 8788
 ```
 
-Create the first Owner with `POST /api/setup` and header `X-Bootstrap-Token`. The Owner must enroll an authenticator before the dashboard opens.
+Sign-in is off for now. `LOGIN_REQUIRED` is `false` in `wrangler.jsonc`, so the dashboard opens without an account. Set `LOGIN_REQUIRED` to `true` to restore the login screen, Owner bootstrap, and authenticator check.
+
+Create the first Owner with `POST /api/setup` and header `X-Bootstrap-Token` after login is turned back on. The Owner must enroll an authenticator before the dashboard opens.
 
 ## Bindings
 

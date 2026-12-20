@@ -34,6 +34,10 @@ const PENDING_TTL_MS = 5 * 60 * 1000;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_LIMIT = 5;
 
+function loginRequired(env) {
+  return String(env.LOGIN_REQUIRED || "").toLowerCase() === "true";
+}
+
 const MODULES = {
   provinces: { table: "provinces", permission: "provinces.read", order: "sort_order, name" },
   services: { table: "services", permission: "services.read", order: "title" },
@@ -83,6 +87,28 @@ async function permissionsFor(env, userId) {
 
 function hasPermission(auth, key) {
   return auth.permissions.includes(key);
+}
+
+async function openAccess(env) {
+  const result = await env.DB.prepare(
+    `SELECT DISTINCT p.key AS key
+     FROM role_permissions rp
+     JOIN roles r ON r.id = rp.role_id
+     JOIN permissions p ON p.id = rp.permission_id
+     WHERE r.name = 'owner'`,
+  ).all();
+  return {
+    sessionId: null,
+    userId: null,
+    email: "open-access",
+    displayName: "Open access",
+    totpEnabled: true,
+    csrfHash: null,
+    roles: ["owner"],
+    permissions: [...new Set((result.results || []).map((row) => row.key))],
+    pending: false,
+    openAccess: true,
+  };
 }
 
 async function loadSession(env, token, { pending = false } = {}) {
@@ -150,6 +176,7 @@ function sessionCookies(request, session, pending = false) {
 }
 
 async function requireCsrf(request, auth) {
+  if (auth.openAccess) return;
   const header = request.headers.get("X-CSRF-Token") || "";
   if (!header || (await sha256Hex(header)) !== auth.csrfHash) {
     const error = new Error("CSRF token is missing or invalid.");
@@ -159,6 +186,7 @@ async function requireCsrf(request, auth) {
 }
 
 async function requireAuth(env, request, { pending = false } = {}) {
+  if (!loginRequired(env) && !pending) return openAccess(env);
   const cookies = parseCookies(request.headers.get("Cookie"));
   const token = pending ? cookies[PENDING_COOKIE] : cookies[SESSION_COOKIE];
   const auth = await loadSession(env, token, { pending });
@@ -198,11 +226,13 @@ function publicUser(auth) {
     roles: auth.roles,
     permissions: auth.permissions,
     totpEnabled: auth.totpEnabled,
-    ownerNeedsTotp: auth.roles.includes("owner") && !auth.totpEnabled,
+    ownerNeedsTotp: !auth.openAccess && auth.roles.includes("owner") && !auth.totpEnabled,
+    loginRequired: !auth.openAccess,
   };
 }
 
 async function handleHealth(env) {
+  const required = loginRequired(env);
   let database = "unavailable";
   try {
     await env.DB.prepare("SELECT 1 AS ok").first();
@@ -227,6 +257,7 @@ async function handleHealth(env) {
       database,
       media,
       publishingConnected: false,
+    loginRequired: required,
     },
     ok ? 200 : 503,
   );
@@ -749,6 +780,16 @@ async function handleMediaUpload(env, request, auth) {
 async function routeApi(env, request, url) {
   if (url.pathname === "/api/health" && request.method === "GET") return handleHealth(env);
   if (url.pathname === "/api/setup" && request.method === "POST") return handleSetup(env, request);
+  if (!loginRequired(env) && (
+    url.pathname === "/api/login" ||
+    url.pathname === "/api/login/totp" ||
+    url.pathname === "/api/csrf" ||
+    url.pathname === "/api/2fa/setup" ||
+    url.pathname === "/api/2fa/confirm" ||
+    url.pathname === "/api/logout"
+  )) {
+    return json({ error: "Sign-in is off for now.", loginRequired: false }, 404);
+  }
   if (url.pathname === "/api/login" && request.method === "POST") {
     const csrf = await issueAnonymousCsrf(request);
     if (csrf) return csrf;
@@ -771,13 +812,14 @@ async function routeApi(env, request, url) {
   if (url.pathname === "/api/logout" && request.method === "POST") return handleLogout(env, request);
 
   const auth = await requireAuth(env, request);
-  if (auth.roles.includes("owner") && !auth.totpEnabled && !url.pathname.startsWith("/api/2fa/")) {
+  if (loginRequired(env) && auth.roles.includes("owner") && !auth.totpEnabled && !url.pathname.startsWith("/api/2fa/")) {
     return json({ error: "Owner accounts must finish two-factor setup.", enroll: true }, 403);
   }
   if (url.pathname === "/api/me" && request.method === "GET") {
+    if (auth.openAccess) return json({ user: publicUser(auth), csrfToken: "open-access", loginRequired: false });
     const csrf = randomToken();
     await env.DB.prepare("UPDATE sessions SET csrf_hash = ? WHERE id = ?").bind(await sha256Hex(csrf), auth.sessionId).run();
-    return json({ user: publicUser(auth), csrfToken: csrf });
+    return json({ user: publicUser(auth), csrfToken: csrf, loginRequired: true });
   }
   if (url.pathname === "/api/overview" && request.method === "GET") return handleOverview(env, auth);
   if (url.pathname.startsWith("/api/modules/") && request.method === "GET") {
@@ -817,15 +859,21 @@ async function issueAnonymousCsrf(request) {
 }
 
 async function serveAsset(env, request, url) {
+  if (!loginRequired(env) && (url.pathname === "/" || url.pathname === "/index.html")) {
+    return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL("/app.html", url.origin), request)));
+  }
   const path = url.pathname === "/" ? "/index.html" : url.pathname;
   const asset = await env.ASSETS.fetch(new Request(new URL(path, url.origin), request));
   if (asset.status === 404 && !path.includes(".")) {
+    if (!loginRequired(env)) {
+      return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL("/app.html", url.origin), request)));
+    }
     const cookies = parseCookies(request.headers.get("Cookie"));
     const auth = await loadSession(env, cookies[SESSION_COOKIE]);
     if (!auth) return withSecurityHeaders(Response.redirect(new URL("/", url.origin), 302));
     return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL("/app.html", url.origin), request)));
   }
-  if (path === "/app.html" || path.startsWith("/app")) {
+  if (loginRequired(env) && (path === "/app.html" || path.startsWith("/app"))) {
     const cookies = parseCookies(request.headers.get("Cookie"));
     const auth = await loadSession(env, cookies[SESSION_COOKIE]);
     if (!auth || (auth.roles.includes("owner") && !auth.totpEnabled)) {

@@ -41,7 +41,6 @@ async function api(path, options = {}) {
   if (csrfToken && options.method && options.method !== "GET") headers["X-CSRF-Token"] = csrfToken;
   const response = await fetch(path, Object.assign({ credentials: "same-origin" }, options, { headers }));
   if (response.status === 401) {
-    location.href = "/";
     throw new Error("Authentication required.");
   }
   const type = response.headers.get("content-type") || "";
@@ -259,7 +258,7 @@ async function renderSettings() {
     <article class="panel">
       <h2>Administration host</h2>
       <p class="muted">Proposed hostname: admin.vehiclehubpk.com. Publishing remains disconnected.</p>
-      <p>Signed in as ${escapeHtml(currentUser.email)} (${escapeHtml(currentUser.roles.join(", "))}).</p>
+      <p>${currentUser.loginRequired === false ? "Sign-in is off for now. This dashboard is open." : `Signed in as ${escapeHtml(currentUser.email)} (${escapeHtml(currentUser.roles.join(", "))}).`}</p>
       ${currentUser.permissions.includes("backup.manage") ? '<button type="button" id="backup-btn">Download backup</button>' : ""}
     </article>
     <article class="panel">
@@ -309,7 +308,7 @@ async function render() {
   const navItem = NAV.find((item) => item[0] === active);
   document.getElementById("module-kicker").textContent = navItem[1];
   document.getElementById("module-title").textContent = navItem[1];
-  showBanner("");
+  showBanner(currentUser?.loginRequired === false ? "Sign-in is off for now." : "");
   try {
     if (active === "overview") await renderOverview();
     else if (active === "users") await renderUsers();
@@ -337,6 +336,7 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
   await api("/api/logout", { method: "POST", body: "{}" });
   location.href = "/";
 });
+document.getElementById("logout-btn").hidden = true;
 
 document.getElementById("module-search").addEventListener("input", () => render());
 window.addEventListener("popstate", () => render());
@@ -344,8 +344,9 @@ window.addEventListener("popstate", () => render());
 api("/api/me").then((data) => {
   currentUser = data.user;
   csrfToken = data.csrfToken;
+  document.getElementById("logout-btn").hidden = currentUser.loginRequired === false;
   if (currentUser.ownerNeedsTotp) location.href = "/";
-  else render();
-}).catch(() => {
-  location.href = "/";
+  else return render();
+}).catch((error) => {
+  view.innerHTML = `<article class="panel"><p class="error">${escapeHtml(error.message)}</p></article>`;
 });
