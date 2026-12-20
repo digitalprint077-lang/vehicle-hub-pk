@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard | Vehicle Hub PK Admin</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <strong>Vehicle Hub PK</strong>
+          <small>Administration</small>
+        </div>
+      </div>
+      <nav id="nav" aria-label="Admin"></nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="ghost menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false">Menu</button>
+        <div>
+          <p class="eyebrow" id="module-kicker">Overview</p>
+          <h1 id="module-title">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <label class="search">
+            <span class="sr-only">Search this module</span>
+            <input id="module-search" type="search" placeholder="Search">
+          </label>
+          <button type="button" class="ghost" id="theme-btn">Theme</button>
+          <button type="button" class="ghost" id="logout-btn">Sign out</button>
+        </div>
+      </header>
+      <p id="banner" class="banner" hidden></p>
+      <section id="view" class="view" aria-live="polite"></section>
+    </div>
+  </div>
+  <dialog id="confirm-dialog">
+    <form method="dialog" class="stack">
+      <h2 id="confirm-title">Confirm</h2>
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="confirm" id="confirm-ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

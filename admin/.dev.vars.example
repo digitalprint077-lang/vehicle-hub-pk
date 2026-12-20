@@ -1,0 +1,4 @@
+PASSWORD_PEPPER=replace-with-a-long-random-local-pepper
+SESSION_SECRET=replace-with-a-long-random-local-session-secret
+TOTP_ENCRYPTION_KEY=replace-with-a-long-random-local-totp-key
+BOOTSTRAP_TOKEN=replace-with-a-long-random-local-bootstrap-token
