@@ -2671,6 +2671,7 @@ body.vh-open-ad-lock { overflow: hidden; }
   border-radius: 14px;
   border: 1px solid var(--line);
 }
+.service-notes { margin-top: 16px; }
 .notice-facts,
 .update-list {
   margin: 12px 0 0;
