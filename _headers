@@ -8,7 +8,7 @@
 /assets/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
-# Keep ads.txt plainly crawlable for AdSense / Mediapartners-Google.
+# Keep ads.txt plainly crawlable as a text file.
 /ads.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600

@@ -1,23 +1,9 @@
 /**
- * Active network: "adsterra" or "adsense".
- *
- * Adsterra is on while AdSense is paused. To switch back:
- *   1. Set network to "adsense"
- *   2. Put the AdSense head script back on every page (or leave ads-render to inject it)
- *   3. Set adsense.enabled true and paste slot IDs when you want fixed units
+ * Active network: "adsterra".
+ * Adsterra Native Banner and Social Bar are the current ad units.
  */
 window.SITE_ADS = {
   network: 'adsterra',
-  adsense: {
-    enabled: false,
-    client: 'ca-pub-7023406601971230',
-    slots: {
-      top: '',
-      inarticle: '',
-      sidebar: '',
-      footer: ''
-    }
-  },
   adsterra: {
     enabled: true,
     /* Native Banner — one container id per page (top slot). */
