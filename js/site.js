@@ -579,4 +579,57 @@
   } else {
     initReveal(document);
   }
+
+  function showOpenAd() {
+    var seenKey = 'vh-open-ad';
+    try {
+      if (sessionStorage.getItem(seenKey) === '1') return;
+      sessionStorage.setItem(seenKey, '1');
+    } catch (e) {}
+
+    var root = assetRoot();
+    var overlay = document.createElement('div');
+    overlay.id = 'vh-open-ad';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Vehicle Hub PK advertisement');
+    overlay.innerHTML =
+      '<div class="vh-open-ad-card">' +
+        '<button type="button" class="vh-open-ad-close" aria-label="Close advertisement">Close</button>' +
+        '<picture>' +
+          '<source srcset="' + root + 'assets/open-ad.webp" type="image/webp">' +
+          '<img src="' + root + 'assets/open-ad.jpg" width="864" height="1152" alt="Vehicle Hub PK advertisement">' +
+        '</picture>' +
+      '</div>';
+
+    var closed = false;
+    var timer = 0;
+    function closeAd() {
+      if (closed) return;
+      closed = true;
+      window.clearTimeout(timer);
+      document.body.classList.remove('vh-open-ad-lock');
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(event) {
+      if (event.key === 'Escape') closeAd();
+    }
+
+    document.body.appendChild(overlay);
+    document.body.classList.add('vh-open-ad-lock');
+    overlay.querySelector('.vh-open-ad-close').addEventListener('click', closeAd);
+    overlay.addEventListener('click', function (event) {
+      if (event.target === overlay) closeAd();
+    });
+    document.addEventListener('keydown', onKey);
+    overlay.querySelector('.vh-open-ad-close').focus();
+    timer = window.setTimeout(closeAd, 8000);
+  }
+
+  function scheduleOpenAd() {
+    window.setTimeout(showOpenAd, 1400);
+  }
+  if (document.body) scheduleOpenAd();
+  else document.addEventListener('DOMContentLoaded', scheduleOpenAd);
 })();
