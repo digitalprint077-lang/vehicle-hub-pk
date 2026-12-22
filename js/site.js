@@ -613,11 +613,9 @@
       '</div>';
 
     var closed = false;
-    var timer = 0;
     function closeAd() {
       if (closed) return;
       closed = true;
-      window.clearTimeout(timer);
       document.body.classList.remove('vh-open-ad-lock');
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       document.removeEventListener('keydown', onKey);
@@ -634,7 +632,6 @@
     });
     document.addEventListener('keydown', onKey);
     overlay.querySelector('.vh-open-ad-close').focus();
-    timer = window.setTimeout(closeAd, 8000);
   }
 
   function scheduleOpenAd() {
