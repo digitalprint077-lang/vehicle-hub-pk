@@ -1,5 +1,10 @@
 # Generated public deploy directory. Built by scripts/build-public-site.sh.
 dist/
+.next/
+out/
+content/generated/
+app/**/page.tsx
+app/not-found.tsx
 
 # Dependencies
 node_modules/
