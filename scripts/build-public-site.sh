@@ -1,30 +1,23 @@
 #!/usr/bin/env bash
-# Copy only the public website into dist/. Cloudflare Workers must publish
-# dist/, not the repository root, so Git metadata and deploy notes stay private.
+# Build the Next.js public site and copy only publishable files into dist/.
+# Cloudflare Workers must publish dist/, not the repository root.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST="$ROOT/dist"
+OUT="$ROOT/out"
 
-PUBLIC_FILES=(
-  404.html
-  about.html
+PUBLIC_STATIC_FILES=(
   ads.txt
-  contact.html
   _headers
-  how-it-works.html
-  index.html
-  notifications.html
-  privacy.html
   _redirects
   robots.txt
   sitemap.xml
 )
 
-PUBLIC_DIRS=(
+PUBLIC_STATIC_DIRS=(
   assets
   css
-  guides
   js
 )
 
@@ -41,6 +34,11 @@ FORBIDDEN_NAMES=(
   .wrangler
   .dev.vars
   .env
+  .next
+  app
+  content
+  package.json
+  package-lock.json
 )
 
 fail() {
@@ -48,26 +46,42 @@ fail() {
   exit 1
 }
 
-for name in "${PUBLIC_FILES[@]}"; do
+cd "$ROOT"
+
+if [[ ! -d "$ROOT/node_modules/next" ]]; then
+  if [[ -f "$ROOT/package-lock.json" ]]; then
+    npm ci
+  else
+    npm install
+  fi
+fi
+
+npm run build
+
+[[ -f "$OUT/index.html" ]] || fail "Next.js export did not write out/index.html"
+[[ -f "$OUT/404.html" ]] || fail "Next.js export did not write out/404.html"
+[[ -d "$OUT/_next" ]] || fail "Next.js export did not write out/_next"
+
+for name in "${PUBLIC_STATIC_FILES[@]}"; do
   [[ -f "$ROOT/$name" ]] || fail "missing public file: $name"
 done
 
-for name in "${PUBLIC_DIRS[@]}"; do
+for name in "${PUBLIC_STATIC_DIRS[@]}"; do
   [[ -d "$ROOT/$name" ]] || fail "missing public directory: $name"
 done
 
 rm -rf "$DIST"
 mkdir -p "$DIST"
+cp -a "$OUT"/. "$DIST"/
 
-for name in "${PUBLIC_FILES[@]}"; do
+for name in "${PUBLIC_STATIC_FILES[@]}"; do
   cp -a "$ROOT/$name" "$DIST/$name"
 done
 
-for name in "${PUBLIC_DIRS[@]}"; do
+for name in "${PUBLIC_STATIC_DIRS[@]}"; do
   cp -a "$ROOT/$name" "$DIST/$name"
 done
 
-# Drop local clutter that must never be published, even if it appears under assets.
 find "$DIST" \( -name '.DS_Store' -o -name 'Thumbs.db' -o -name '.git' -o -name '.env' -o -name '.dev.vars' \) -exec rm -rf {} +
 
 for name in "${FORBIDDEN_NAMES[@]}"; do
@@ -80,20 +94,12 @@ if find "$DIST" \( -name '.git' -o -name '.env' -o -name '.dev.vars' -o -name 'R
   fail "dist contains a private path"
 fi
 
-# The published tree must match the allowlist and nothing else at the top level.
-expected="$(printf '%s\n' "${PUBLIC_FILES[@]}" "${PUBLIC_DIRS[@]}" | sort)"
-actual="$(find "$DIST" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort)"
-if [[ "$expected" != "$actual" ]]; then
-  echo "build-public-site: dist top level does not match the public allowlist" >&2
-  echo "expected:" >&2
-  echo "$expected" >&2
-  echo "actual:" >&2
-  echo "$actual" >&2
-  exit 1
+if ! grep -q '/_next/static/' "$DIST/index.html"; then
+  fail "homepage is missing the Next.js asset fingerprint"
 fi
 
-for name in "${PUBLIC_FILES[@]}"; do
-  cmp -s "$ROOT/$name" "$DIST/$name" || fail "copied file differs from source: $name"
-done
+if ! grep -q 'fonts.googleapis.com' "$DIST/index.html"; then
+  fail "homepage is missing the Google Fonts stylesheet"
+fi
 
-echo "Built $DIST with public website files only."
+echo "Built $DIST with the Next.js public website."
