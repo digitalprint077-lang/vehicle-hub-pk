@@ -1,6 +1,6 @@
 (function () {
-  var cfg = window.SITE_ADS || window.PDTG_ADS || {};
-  var network = cfg.network || (cfg.enabled ? 'adsense' : '');
+  var cfg = window.SITE_ADS || {};
+  var network = cfg.network || '';
 
   function markLive(el) {
     if (el) el.classList.add('ad-live');
@@ -51,40 +51,5 @@
     }
   }
 
-  function renderAdsense() {
-    var a = cfg.adsense || cfg;
-    if (!a.enabled || !a.client) return;
-
-    if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src =
-        'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
-        encodeURIComponent(a.client);
-      s.crossOrigin = 'anonymous';
-      document.head.appendChild(s);
-    }
-
-    function fill(el, slotId) {
-      if (!el || !slotId) return;
-      markLive(el);
-      el.innerHTML =
-        '<ins class="adsbygoogle" style="display:block" data-ad-client="' +
-        a.client +
-        '" data-ad-slot="' +
-        slotId +
-        '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch (e) {}
-    }
-
-    document.querySelectorAll('[data-ad]').forEach(function (el) {
-      var key = el.getAttribute('data-ad');
-      fill(el, a.slots && a.slots[key]);
-    });
-  }
-
   if (network === 'adsterra') renderAdsterra();
-  else if (network === 'adsense') renderAdsense();
 })();
