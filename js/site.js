@@ -579,4 +579,66 @@
   } else {
     initReveal(document);
   }
+
+  function pageWasReloaded() {
+    try {
+      var entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (entries && entries[0] && entries[0].type) return entries[0].type === 'reload';
+      if (performance.navigation) return performance.navigation.type === 1;
+    } catch (e) {}
+    return false;
+  }
+
+  function showOpenAd() {
+    var seenKey = 'vh-open-ad';
+    var reloaded = pageWasReloaded();
+    try {
+      if (!reloaded && sessionStorage.getItem(seenKey) === '1') return;
+      sessionStorage.setItem(seenKey, '1');
+    } catch (e) {}
+
+    var root = assetRoot();
+    var overlay = document.createElement('div');
+    overlay.id = 'vh-open-ad';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Vehicle Hub PK advertisement');
+    overlay.innerHTML =
+      '<div class="vh-open-ad-card">' +
+        '<button type="button" class="vh-open-ad-close" aria-label="Close advertisement">Close</button>' +
+        '<a class="vh-open-ad-link" href="' + root + 'notifications.html" aria-label="Open website notifications">' +
+          '<picture>' +
+            '<source srcset="' + root + 'assets/open-ad-v4.webp" type="image/webp">' +
+            '<img src="' + root + 'assets/open-ad-v4.jpg" width="864" height="1152" alt="Vehicle Hub PK advertisement">' +
+          '</picture>' +
+        '</a>' +
+      '</div>';
+
+    var closed = false;
+    function closeAd() {
+      if (closed) return;
+      closed = true;
+      document.body.classList.remove('vh-open-ad-lock');
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(event) {
+      if (event.key === 'Escape') closeAd();
+    }
+
+    document.body.appendChild(overlay);
+    document.body.classList.add('vh-open-ad-lock');
+    overlay.querySelector('.vh-open-ad-close').addEventListener('click', closeAd);
+    overlay.addEventListener('click', function (event) {
+      if (event.target === overlay) closeAd();
+    });
+    document.addEventListener('keydown', onKey);
+    overlay.querySelector('.vh-open-ad-close').focus();
+  }
+
+  function scheduleOpenAd() {
+    window.setTimeout(showOpenAd, 1400);
+  }
+  if (document.body) scheduleOpenAd();
+  else document.addEventListener('DOMContentLoaded', scheduleOpenAd);
 })();

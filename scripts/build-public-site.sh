@@ -14,6 +14,7 @@ PUBLIC_FILES=(
   _headers
   how-it-works.html
   index.html
+  notifications.html
   privacy.html
   _redirects
   robots.txt
