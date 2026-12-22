@@ -1012,6 +1012,61 @@ a.category-card:focus-visible {
   background: var(--gold);
 }
 
+.ad-ribbon {
+  background: #0d5c32;
+  color: #fff;
+  border-bottom: 4px solid var(--gold);
+}
+.ad-ribbon-inner {
+  width: min(1120px, calc(100% - 2 * var(--pad-x)));
+  margin: 0 auto;
+  padding: 16px 0 18px;
+}
+.ad-ribbon-kicker {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ad-ribbon-title {
+  margin: 4px 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.ad-ribbon-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.ad-ribbon-services a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ad-ribbon-note {
+  margin: 0 0 10px;
+  max-width: 78ch;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.94rem;
+}
+.ad-ribbon-link {
+  color: var(--gold);
+  font-weight: 800;
+  text-decoration: none;
+}
+html[data-theme="dark"] .ad-ribbon { background: #0a3d24; }
+
 .home-hero {
   position: relative;
   min-height: 0;
