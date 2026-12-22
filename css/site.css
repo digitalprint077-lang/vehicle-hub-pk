@@ -1060,6 +1060,11 @@ a.category-card:focus-visible {
   font-size: 0.95rem;
   font-weight: 600;
 }
+.ad-ribbon-phone {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
 .ad-ribbon:hover .ad-ribbon-move,
 .ad-ribbon:focus-within .ad-ribbon-move {
   animation-play-state: paused;
