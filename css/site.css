@@ -2620,6 +2620,12 @@ html[dir="rtl"] .skip-link { left: auto; right: 12px; }
   max-width: min(860px, calc(100vw - 16px));
   max-height: calc(100dvh - 16px);
 }
+.vh-open-ad-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
 .vh-open-ad-card picture,
 .vh-open-ad-card img {
   display: block;
@@ -2635,6 +2641,7 @@ html[dir="rtl"] .skip-link { left: auto; right: 12px; }
 }
 .vh-open-ad-close {
   position: absolute;
+  z-index: 1;
   top: 8px;
   right: 8px;
   min-width: 44px;
@@ -2651,6 +2658,34 @@ html[dir="rtl"] .skip-link { left: auto; right: 12px; }
   outline-offset: 2px;
 }
 body.vh-open-ad-lock { overflow: hidden; }
+.notice-block { margin: 28px 0; }
+.notice-block h2 { margin-top: 0; }
+.notice-poster {
+  margin: 16px 0;
+  max-width: 420px;
+}
+.notice-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.notice-facts,
+.update-list {
+  margin: 12px 0 0;
+  padding-left: 1.2em;
+}
+.notice-facts li,
+.update-list li { margin: 0 0 12px; }
+.update-list time {
+  display: block;
+  color: var(--sea-deep);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.update-list strong { display: block; margin-top: 2px; }
+.update-list p { margin: 6px 0 0; }
 
 @media print {
   .site-header,

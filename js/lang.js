@@ -6,6 +6,7 @@
       skip: 'Skip to content',
       home: 'Home',
       about: 'About',
+      notifications: 'Notifications',
       contact: 'Contact',
       services: 'Vehicle services',
       provinces: 'Provinces',
@@ -28,6 +29,7 @@
       skip: 'مواد پر جائیں',
       home: 'ہوم',
       about: 'تعارف',
+      notifications: 'اطلاعات',
       contact: 'رابطہ',
       services: 'گاڑی کی خدمات',
       provinces: 'صوبے',
@@ -70,6 +72,7 @@
     var labelMap = {
       Home: copy.home,
       About: copy.about,
+      Notifications: copy.notifications,
       Contact: copy.contact,
       'Skip to content': copy.skip,
       'Vehicle services': copy.services,

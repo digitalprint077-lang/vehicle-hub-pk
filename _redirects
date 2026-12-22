@@ -2,3 +2,5 @@
 /Ads.txt /ads.txt 301
 /ADS.TXT /ads.txt 301
 /ads.TXT /ads.txt 301
+/notifications /notifications.html 200
+/notifications/ /notifications.html 200

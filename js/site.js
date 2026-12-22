@@ -606,10 +606,12 @@
     overlay.innerHTML =
       '<div class="vh-open-ad-card">' +
         '<button type="button" class="vh-open-ad-close" aria-label="Close advertisement">Close</button>' +
-        '<picture>' +
-          '<source srcset="' + root + 'assets/open-ad-v4.webp" type="image/webp">' +
-          '<img src="' + root + 'assets/open-ad-v4.jpg" width="864" height="1152" alt="Vehicle Hub PK advertisement">' +
-        '</picture>' +
+        '<a class="vh-open-ad-link" href="' + root + 'notifications.html" aria-label="Open website notifications">' +
+          '<picture>' +
+            '<source srcset="' + root + 'assets/open-ad-v4.webp" type="image/webp">' +
+            '<img src="' + root + 'assets/open-ad-v4.jpg" width="864" height="1152" alt="Vehicle Hub PK advertisement">' +
+          '</picture>' +
+        '</a>' +
       '</div>';
 
     var closed = false;
