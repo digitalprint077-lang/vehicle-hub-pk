@@ -580,10 +580,20 @@
     initReveal(document);
   }
 
+  function pageWasReloaded() {
+    try {
+      var entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (entries && entries[0] && entries[0].type) return entries[0].type === 'reload';
+      if (performance.navigation) return performance.navigation.type === 1;
+    } catch (e) {}
+    return false;
+  }
+
   function showOpenAd() {
     var seenKey = 'vh-open-ad';
+    var reloaded = pageWasReloaded();
     try {
-      if (sessionStorage.getItem(seenKey) === '1') return;
+      if (!reloaded && sessionStorage.getItem(seenKey) === '1') return;
       sessionStorage.setItem(seenKey, '1');
     } catch (e) {}
 
@@ -597,8 +607,8 @@
       '<div class="vh-open-ad-card">' +
         '<button type="button" class="vh-open-ad-close" aria-label="Close advertisement">Close</button>' +
         '<picture>' +
-          '<source srcset="' + root + 'assets/open-ad.webp" type="image/webp">' +
-          '<img src="' + root + 'assets/open-ad.jpg" width="864" height="1152" alt="Vehicle Hub PK advertisement">' +
+          '<source srcset="' + root + 'assets/open-ad-v2.webp" type="image/webp">' +
+          '<img src="' + root + 'assets/open-ad-v2.jpg" width="864" height="1152" alt="Vehicle Hub PK advertisement">' +
         '</picture>' +
       '</div>';
 

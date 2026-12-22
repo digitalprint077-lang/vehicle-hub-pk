@@ -2610,20 +2610,24 @@ html[dir="rtl"] .skip-link { left: auto; right: 12px; }
   z-index: 10000;
   display: grid;
   place-items: center;
-  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
   background: rgba(8, 18, 14, 0.78);
 }
 #vh-open-ad[hidden] { display: none; }
 .vh-open-ad-card {
   position: relative;
-  width: min(420px, 100%);
-  max-height: min(88vh, 100%);
+  width: fit-content;
+  max-width: min(860px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
 }
+.vh-open-ad-card picture,
 .vh-open-ad-card img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  max-height: min(88vh, 100%);
+  max-height: calc(100dvh - 16px);
+  margin: 0 auto;
   object-fit: contain;
   border-radius: 14px;
   background: #0b1c33;
