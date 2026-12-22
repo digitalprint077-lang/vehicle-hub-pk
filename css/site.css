@@ -143,6 +143,7 @@ button { font: inherit; }
   margin: 0;
 }
 .nav-desktop {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -214,6 +215,29 @@ button { font: inherit; }
 .nav-dropdown.is-open > .nav-drop-btn::before {
   opacity: 1;
   transform: scale(1);
+}
+.nav-tab-pill {
+  position: absolute;
+  top: 4px;
+  height: calc(100% - 8px);
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(3, 80, 40, 0.06), 0 6px 16px rgba(3, 80, 40, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.nav-desktop.has-tab-pill > a.is-active::before,
+.nav-desktop.has-tab-pill > a[aria-current="page"]::before,
+.nav-desktop.has-tab-pill > .nav-dropdown.has-active > .nav-drop-btn::before {
+  opacity: 0;
+}
+html.tab-motion:not(.tab-motion-in) .vh-document > main,
+html.tab-motion:not(.tab-motion-in) .vh-document > .site-footer {
+  opacity: 0;
+  transform: translateY(18px);
 }
 .nav-desktop > a:active,
 .nav-desktop > a.is-pressing,
@@ -1836,19 +1860,9 @@ html[data-theme="dark"] .pei-knock-text { color: #3ecf7a; }
   }
 }
 
-/* Page enter / leave when switching tabs & pages */
-body.page-ready > .vh-document > :not(.site-header):not(.skip-link),
-body.page-ready > :not(#pei-preloader):not(.site-header):not(.skip-link):not(#vh-open-ad):not(.vh-document) {
-  animation: pei-page-in .42s cubic-bezier(.22, 1, .36, 1) both;
-}
+/* Page enter / leave is handled by the tab motion controller. */
 body.page-leaving {
   pointer-events: none;
-}
-body.page-leaving > .vh-document > :not(.site-header):not(.skip-link),
-body.page-leaving > :not(#pei-preloader):not(.site-header):not(.skip-link):not(#vh-open-ad):not(.vh-document) {
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: opacity .22s ease, transform .22s ease;
 }
 
 .reveal {
@@ -1937,7 +1951,8 @@ a.btn.is-pressing {
   .home-hero-bg {
     transform: none;
   }
-  body.page-ready > .vh-document > :not(.site-header):not(.skip-link),
+  html.tab-motion:not(.tab-motion-in) .vh-document > main,
+  html.tab-motion:not(.tab-motion-in) .vh-document > .site-footer,
   body.page-leaving > .vh-document > :not(.site-header):not(.skip-link),
   body.page-ready > :not(#pei-preloader):not(.site-header):not(.skip-link):not(#vh-open-ad):not(.vh-document),
   body.page-leaving > :not(#pei-preloader):not(.site-header):not(.skip-link):not(#vh-open-ad):not(.vh-document) {
