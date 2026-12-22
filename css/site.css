@@ -1013,59 +1013,73 @@ a.category-card:focus-visible {
 }
 
 .ad-ribbon {
-  background: #0d5c32;
-  color: #fff;
-  border-bottom: 4px solid var(--gold);
-}
-.ad-ribbon-inner {
-  width: min(1120px, calc(100% - 2 * var(--pad-x)));
-  margin: 0 auto;
-  padding: 16px 0 18px;
-}
-.ad-ribbon-kicker {
-  margin: 0;
-  color: var(--gold);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.ad-ribbon-title {
-  margin: 4px 0 10px;
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-.ad-ribbon-services {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 10px;
-  padding: 0;
-  list-style: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 10px;
+  background: #0b7a3e;
+  color: #fff;
+  border-bottom: 3px solid #086433;
 }
-.ad-ribbon-services a {
+.ad-ribbon-details,
+.ad-ribbon-badge {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-.ad-ribbon-note {
-  margin: 0 0 10px;
-  max-width: 78ch;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.94rem;
-}
-.ad-ribbon-link {
-  color: var(--gold);
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #f5c518;
+  color: #173024;
+  font-size: 0.82rem;
   font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
 }
-html[data-theme="dark"] .ad-ribbon { background: #0a3d24; }
+.ad-ribbon-badge span:last-child {
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+.ad-ribbon-track {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.ad-ribbon-move {
+  display: flex;
+  width: max-content;
+  animation: ad-ribbon-ltr 28s linear infinite;
+}
+.ad-ribbon-text {
+  margin: 0;
+  padding-right: 48px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.ad-ribbon:hover .ad-ribbon-move,
+.ad-ribbon:focus-within .ad-ribbon-move {
+  animation-play-state: paused;
+}
+@keyframes ad-ribbon-ltr {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+html[data-theme="dark"] .ad-ribbon { background: #0a5c32; }
+@media (max-width: 700px) {
+  .ad-ribbon { gap: 6px; padding: 6px; }
+  .ad-ribbon-details span:first-of-type,
+  .ad-ribbon-badge span:last-child { display: none; }
+  .ad-ribbon-text { font-size: 0.88rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-ribbon-move { animation: none; }
+  .ad-ribbon-text[aria-hidden="true"] { display: none; }
+  .ad-ribbon-track { overflow-x: auto; }
+}
 
 .home-hero {
   position: relative;
