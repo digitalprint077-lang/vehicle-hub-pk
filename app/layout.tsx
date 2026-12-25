@@ -36,8 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap"
         />
-        <link rel="preload" href="/css/site.css?v=20261225ad1" as="style" fetchPriority="high" />
-        <link rel="stylesheet" href="/css/site.css?v=20261225ad1" />
+        <link rel="preload" href="/css/site.css?v=20261225ic1" as="style" fetchPriority="high" />
+        <link rel="stylesheet" href="/css/site.css?v=20261225ic1" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2737329299369962"

@@ -2386,6 +2386,16 @@ body.nav-open { overflow: hidden; }
   color: var(--muted);
   font-size: 0.94rem;
 }
+.service-tile-icon {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin-bottom: 4px;
+  transition: transform .2s ease;
+}
+.service-tile:hover .service-tile-icon {
+  transform: scale(1.04);
+}
 .service-tile-kicker {
   color: var(--sea-deep);
   font-size: 0.74rem;
@@ -2498,6 +2508,7 @@ body.nav-open { overflow: hidden; }
   .service-tile:hover,
   .guide-row:hover,
   .province-card:hover { transform: none; }
+  .service-tile:hover .service-tile-icon { transform: none; }
 }
 
 /* Phase 3 tools, source notes, and Urdu layout foundation */
