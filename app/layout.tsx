@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { OpenAd } from '@/components/OpenAd';
 import { TabMotion } from '@/components/TabMotion';
 import './globals.css';
 
@@ -34,13 +33,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap"
         />
-        <link rel="preload" href="/css/site.css?v=20261222ad12" as="style" fetchPriority="high" />
-        <link rel="stylesheet" href="/css/site.css?v=20261222ad12" />
+        <link rel="preload" href="/css/site.css?v=20261225ad1" as="style" fetchPriority="high" />
+        <link rel="stylesheet" href="/css/site.css?v=20261225ad1" />
         <link rel="preconnect" href="https://bauval.org" crossOrigin="anonymous" />
       </head>
       <body suppressHydrationWarning>
         {children}
-        <OpenAd />
         <TabMotion />
       </body>
     </html>
