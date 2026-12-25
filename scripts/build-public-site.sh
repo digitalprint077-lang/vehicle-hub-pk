@@ -102,4 +102,10 @@ if ! grep -q 'fonts.googleapis.com' "$DIST/index.html"; then
   fail "homepage is missing the Google Fonts stylesheet"
 fi
 
+node "$ROOT/scripts/retain-live-next-assets.mjs"
+
+if ! grep -q '/_next/static/' "$DIST/index.html"; then
+  fail "homepage lost the Next.js asset fingerprint after asset retention"
+fi
+
 echo "Built $DIST with the Next.js public website."
