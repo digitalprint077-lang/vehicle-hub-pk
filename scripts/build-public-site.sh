@@ -108,4 +108,23 @@ if ! grep -q '/_next/static/' "$DIST/index.html"; then
   fail "homepage lost the Next.js asset fingerprint after asset retention"
 fi
 
+node "$ROOT/scripts/escape-astral-html.mjs" "$DIST"
+
+node -e '
+const fs = require("fs");
+const path = require("path");
+const astral = /[\u{10000}-\u{10FFFF}]/u;
+const walk = (dir) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.name.endsWith(".html") && astral.test(fs.readFileSync(full, "utf8"))) {
+      console.error("published HTML still contains 4-byte characters: " + full);
+      process.exit(1);
+    }
+  }
+};
+walk(process.argv[1]);
+' "$DIST"
+
 echo "Built $DIST with the Next.js public website."
