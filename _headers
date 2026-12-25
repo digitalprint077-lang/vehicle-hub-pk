@@ -5,6 +5,8 @@
 /js/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# Hashed Next.js files can be cached for a long time. Missing files must not use
+# this rule: the Worker returns those as no-store so a deploy gap cannot stick.
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
