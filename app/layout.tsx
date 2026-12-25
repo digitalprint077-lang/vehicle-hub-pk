@@ -38,7 +38,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link rel="preload" href="/css/site.css?v=20261225ad1" as="style" fetchPriority="high" />
         <link rel="stylesheet" href="/css/site.css?v=20261225ad1" />
-        <link rel="preconnect" href="https://bauval.org" crossOrigin="anonymous" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2737329299369962"
+          crossOrigin="anonymous"
+        />
       </head>
       <body suppressHydrationWarning>
         {children}

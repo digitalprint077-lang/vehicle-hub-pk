@@ -20,9 +20,8 @@
   X-Content-Type-Options: nosniff
 
 # Baseline browser protections. A strict Content-Security-Policy is not set:
-# the current Adsterra units load third-party scripts, frames, and images from
-# hosts that are not fully known in advance, and every page also uses a small
-# inline theme script. Review real ad hosts before enforcing CSP.
+# Google AdSense loads third-party scripts, frames, and images, and every page
+# also uses a small inline theme script. Review real ad hosts before enforcing CSP.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
