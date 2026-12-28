@@ -13,6 +13,7 @@ PUBLIC_STATIC_FILES=(
   _redirects
   robots.txt
   sitemap.xml
+  llms.txt
 )
 
 PUBLIC_STATIC_DIRS=(

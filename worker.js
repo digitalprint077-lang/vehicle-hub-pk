@@ -14,6 +14,10 @@ function missingStaticAsset() {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.protocol === 'http:' && (url.hostname === 'vehiclehubpk.com' || url.hostname === 'www.vehiclehubpk.com')) {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
     const response = await env.ASSETS.fetch(request);
     if (!url.pathname.startsWith(STATIC_PREFIX)) return response;
 

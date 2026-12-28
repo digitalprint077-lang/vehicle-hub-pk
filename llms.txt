@@ -1,0 +1,19 @@
+# Vehicle Hub PK
+
+> Independent guides and official Excise and driving-licence portal links for vehicle owners in Pakistan. Vehicle Hub PK is not a government website. It does not process payments, licence applications, or ownership transfers.
+
+## Main pages
+
+- [Home](https://vehiclehubpk.com/): find the official vehicle service for a province.
+- [Excise services by province](https://vehiclehubpk.com/guides/provinces): Punjab, Sindh, Khyber Pakhtunkhwa, Islamabad, Balochistan, and Gilgit-Baltistan.
+- [Driving licence guides](https://vehiclehubpk.com/guides/driving-licence): official licence portals and verification pages by region.
+- [Vehicle verification](https://vehiclehubpk.com/guides/vehicle-verification): how to check a vehicle record on the portal for the registration region.
+- [Token tax](https://vehiclehubpk.com/guides/token-tax): token tax guides and official payment links by region.
+- [Ownership transfer](https://vehiclehubpk.com/guides/ownership-transfer): transfer documents and fees only where an official source was checked.
+- [Contact](https://vehiclehubpk.com/contact): report an outdated guide or a broken page.
+
+## Notes
+
+- Use the official portal for the region that issued the vehicle record or driving licence.
+- Azad Kashmir districts are listed in the directory only. This site does not list an Azad Kashmir Excise portal.
+- Sitemap: https://vehiclehubpk.com/sitemap.xml
