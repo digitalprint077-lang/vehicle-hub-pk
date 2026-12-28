@@ -9,7 +9,10 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Pages go through worker.js so HTTP requests can be redirected to HTTPS.
+    // Static files stay on the asset path and keep their current handling.
+    "run_worker_first": ["/*", "!/_next/static/*", "!/assets/*", "!/css/*", "!/js/*"]
   },
   "observability": {
     "enabled": true
