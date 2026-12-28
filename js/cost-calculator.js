@@ -11,7 +11,7 @@
     punjabReg: { href: 'https://excise.punjab.gov.pk/vehicle_registration', label: 'Punjab registration and transfer page' },
     punjabCalc: { href: 'https://excise.punjab.gov.pk/motortax', label: 'Punjab official tax calculator' },
     sindh: { href: 'https://www.excise.gos.pk/motor-vehicle-tax', label: 'Sindh motor vehicle tax page' },
-    sindhCalc: { href: 'https://excise.gos.pk/online_services/online_tax_calculator/', label: 'Sindh online tax calculator' },
+    sindhCalc: { href: 'https://excise.gos.pk/tax-calculator', label: 'Sindh online tax calculator' },
     kpkFees: { href: 'https://www.kpexcise.gov.pk/new/mvtax/', label: 'KPK motor vehicle tax page' },
     kpkAct: { href: 'https://kpcode.kp.gov.pk/uploads/THE_KHYBER_PAKHTUNKHWA_FINANCE_ACT_2025.pdf', label: 'Khyber Pakhtunkhwa Finance Act, 2025' },
     baloch: { href: 'https://excise.balochistan.gov.pk/wp-content/uploads/2026/01/mvtx.pdf', label: 'Balochistan motor vehicle tax schedule' },
