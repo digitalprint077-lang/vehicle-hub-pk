@@ -19,6 +19,11 @@
   Cache-Control: public, max-age=3600
   X-Content-Type-Options: nosniff
 
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+  X-Content-Type-Options: nosniff
+
 # Baseline browser protections. A strict Content-Security-Policy is not set:
 # Google AdSense loads third-party scripts, frames, and images, and every page
 # also uses a small inline theme script. Review real ad hosts before enforcing CSP.
