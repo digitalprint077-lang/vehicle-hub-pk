@@ -108,7 +108,7 @@
         guide: 'guides/vehicle-verification.html#islamabad',
         official: [
           { href: 'https://islamabadexcise.gov.pk/', label: 'Islamabad Excise' },
-          { href: 'http://58.65.189.226:8080/ovd/API_FOR_VEH_REG_DATA/VEHDATA.PHP', label: 'Vehicle detail check' }
+          { href: 'https://portal.islamabadexcise.gov.pk:883/custom-login?callbackUrl=https%3A%2F%2Fportal.islamabadexcise.gov.pk%3A3001%2Fauth%2Fcallback%3Fredirect%3D%2F', label: 'Vehicle detail check' }
         ]
       },
       tax: {
