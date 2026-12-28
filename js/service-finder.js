@@ -64,7 +64,7 @@
       },
       licence: {
         guide: 'guides/driving-licence.html#sindh',
-        official: [{ href: 'https://dls.gos.pk/online-verification.html', label: 'Sindh DLS verify' }]
+        official: [{ href: 'https://www.dlimssindh.com/verify', label: 'Sindh DLIMS verify' }]
       },
       challan: {
         guide: 'guides/e-challan.html#sindh',
