@@ -10,6 +10,7 @@
 - [Vehicle verification](https://vehiclehubpk.com/guides/vehicle-verification): how to check a vehicle record on the portal for the registration region.
 - [Token tax](https://vehiclehubpk.com/guides/token-tax): token tax guides and official payment links by region.
 - [Ownership transfer](https://vehiclehubpk.com/guides/ownership-transfer): transfer documents and fees only where an official source was checked.
+- [Auto news](https://vehiclehubpk.com/news): car price changes, launches, fuel prices, and auto policy in Pakistan.
 - [Contact](https://vehiclehubpk.com/contact): report an outdated guide or a broken page.
 
 ## Notes

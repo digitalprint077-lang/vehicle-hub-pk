@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homeNews, loadNews, newsPages, newsSitemap } from './news.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'content', 'generated');
@@ -61,8 +62,8 @@ function absoluteScript(src, pageFile) {
   return `/${clean}`;
 }
 
-function extract(pageFile) {
-  const html = fs.readFileSync(path.join(root, pageFile), 'utf8');
+function extract(pageFile, source) {
+  const html = source ?? fs.readFileSync(path.join(root, pageFile), 'utf8');
   const title = attr(html, /<title>([^<]*)<\/title>/i);
   const description = meta(html, 'description');
   const robots = meta(html, 'robots');
@@ -71,8 +72,9 @@ function extract(pageFile) {
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
   if (!bodyMatch) fail(`missing body in ${pageFile}`);
   let body = bodyMatch[1];
-  const scripts = [...body.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script>/gi)].map((match) => absoluteScript(match[1], pageFile));
+  const scripts = [...body.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script>/gi)].map((match) => absoluteScript(match[1], pageFile) + (match[1].includes('js/site.js') ? '?v=20270102news' : ''));
   body = body.replace(/<script\s+src="[^"]+"[^>]*><\/script>/gi, '');
+  body = body.replace('<!-- latest-news -->', () => homeNews(news));
   body = body.replace(/<svg class="icon-moon"[\s\S]*?<\/svg>/i, moon);
   body = body.replace(/<svg class="icon-sun"[\s\S]*?<\/svg>/i, sun);
   if (!body.includes('lucide-moon') || !body.includes('lucide-sun')) {
@@ -86,17 +88,19 @@ function pageSource(data, routeImport) {
   const metadata = {
     title: data.title,
     description: data.description || undefined,
-    robots: data.robots || undefined,
+    robots: data.robots || { index: true, follow: true, 'max-image-preview': 'large' },
     alternates: data.canonical ? { canonical: data.canonical } : undefined,
     openGraph: data.canonical
       ? {
-          type: 'website',
+          type: data.article ? 'article' : 'website',
+          ...data.article,
           title: data.title,
           description: data.description || undefined,
           url: data.canonical,
-          images: ['https://vehiclehubpk.com/assets/logo-192.png'],
+          images: data.image ? [{ url: data.image, width: 1200, height: 675 }] : ['https://vehiclehubpk.com/assets/logo-192.png'],
         }
       : undefined,
+    twitter: data.image ? { card: 'summary_large_image', title: data.title, description: data.description, images: [data.image] } : undefined,
   };
   const jsonLd = data.jsonLd
     .map((block) => `      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ${JSON.stringify(block)} }} />`)
@@ -123,9 +127,18 @@ ${hero}${jsonLd ? `${jsonLd}\n` : ''}      <HtmlBody html={data.body} />
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
+fs.rmSync(path.join(root, 'app', 'news'), { recursive: true, force: true });
+
+const news = loadNews(root);
+const generated = new Map();
+for (const { slug, route, body, ...fields } of newsPages(news, fs.readFileSync(path.join(root, 'notifications.html'), 'utf8'))) {
+  generated.set(route, { ...extract(slug, body), ...fields, hero: false });
+  pages.push([slug, slug, route]);
+}
+fs.writeFileSync(path.join(outDir, 'sitemap.xml'), newsSitemap(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), news));
 
 for (const [file, slug, route] of pages) {
-  const data = extract(file);
+  const data = generated.get(route) ?? extract(file);
   const jsonName = `${slug.replaceAll('/', '__')}.json`;
   fs.writeFileSync(path.join(outDir, jsonName), JSON.stringify(data));
   if (slug === 'not-found') {
