@@ -161,7 +161,8 @@
       /\/(?:provinces|vehicle-verification|token-tax|smart-card|e-challan|ownership-transfer|buyer-checklist|vehicle-documents|cost-calculator)(?:\.html)?$/i.test(pathName);
     var isGuide =
       /\/(?:driving-licence|vehicle-verification|token-tax|smart-card|e-challan|districts|ownership-transfer|buyer-checklist|vehicle-documents|cost-calculator)(?:\.html)?$/i.test(pathName) ||
-      /\/how-it-works(?:\.html)?$/i.test(pathName);
+      /\/how-it-works(?:\.html)?$/i.test(pathName) ||
+      /^\/news(\/|$)/.test(pathName);
 
     document
       .querySelectorAll('.nav-desktop a, .mobile-nav a')

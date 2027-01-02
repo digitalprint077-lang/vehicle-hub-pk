@@ -24,3 +24,16 @@ Staff login / route permits stay in a separate repository:
 
 - https://github.com/digitalprint077-lang/punjab-route-permit
 - https://pdtg-transport-punjab.com/admin.html
+
+## Internal links and redirects
+
+When you add a page, link to it from the body of two or three related, established pages (for example the homepage, `guides/provinces.html`, and the matching province guide), and add it to `sitemap.xml`. When you retire a page, map its old path in `MOVED_PAGES` in `worker.js`. Keep links on `404.html` root-relative, because that page is served at any depth.
+
+## Publishing auto news
+
+1. Copy a file in `content/news/` and name it `<slug>.json`. Set `category` to `prices`, `launches`, `fuel`, or `policy`, and list the affected makers in `brands`.
+2. Write an original summary. Include the announcement date, the effective date, old and new prices, and at least one source. Keep `seoTitle` under 60 characters.
+3. Optionally add a 1200x675 image at `assets/news/<slug>.jpg`. Use only images you have the right to publish.
+4. To update a story, such as `petrol-diesel-price-pakistan`, edit the same file and change `updated` and `announced`.
+
+The build creates `/news/<slug>`, adds it to the news index, the homepage, related stories, and `sitemap.xml`.
