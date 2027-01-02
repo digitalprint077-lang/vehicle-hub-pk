@@ -37,3 +37,10 @@ When you add a page, link to it from the body of two or three related, establish
 4. To update a story, such as `petrol-diesel-price-pakistan`, edit the same file and change `updated` and `announced`.
 
 The build creates `/news/<slug>`, adds it to the news index, the homepage, related stories, and `sitemap.xml`.
+
+## Design and layout
+
+- Homepage content lives in `components/Home.tsx`. The build reads only the `<head>` metadata and script tags from `index.html`.
+- Header and footer links live in `components/nav.ts`. The build ignores the header and footer copied inside each HTML file.
+- Internal pages still take their content from `<main>` in each HTML file. Start the article with the optional kicker, the `<h1>`, and the `lead` paragraph so the build can place them in the page banner.
+- Colors and styles live in `css/site.css`. Change the `?v=` value in `app/layout.tsx` after editing it.
