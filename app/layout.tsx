@@ -3,6 +3,8 @@ import { TabMotion } from '@/components/TabMotion';
 import './globals.css';
 
 const googleTagId = 'GTM-KDHLJ9V3';
+// Tag Manager container. It shares dataLayer and the gtag setup with the Analytics tag.
+const tagManagerId = 'GTM-WTXKWPS7';
 
 const googleTagBoot = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -34,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script async src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId}`} />
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${tagManagerId}`} />
         <script dangerouslySetInnerHTML={{ __html: googleTagBoot }} />
         <meta name="theme-color" content="#038b45" />
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
