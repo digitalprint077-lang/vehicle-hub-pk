@@ -24,3 +24,7 @@ Staff login / route permits stay in a separate repository:
 
 - https://github.com/digitalprint077-lang/punjab-route-permit
 - https://pdtg-transport-punjab.com/admin.html
+
+## Internal links and redirects
+
+When you add a page, link to it from the body of two or three related, established pages (for example the homepage, `guides/provinces.html`, and the matching province guide), and add it to `sitemap.xml`. When you retire a page, map its old path in `MOVED_PAGES` in `worker.js`. Keep links on `404.html` root-relative, because that page is served at any depth.
