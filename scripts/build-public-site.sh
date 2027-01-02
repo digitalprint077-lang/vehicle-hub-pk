@@ -79,6 +79,8 @@ for name in "${PUBLIC_STATIC_FILES[@]}"; do
   cp -a "$ROOT/$name" "$DIST/$name"
 done
 
+cp "$ROOT/content/generated/sitemap.xml" "$DIST/sitemap.xml"
+
 for name in "${PUBLIC_STATIC_DIRS[@]}"; do
   cp -a "$ROOT/$name" "$DIST/$name"
 done

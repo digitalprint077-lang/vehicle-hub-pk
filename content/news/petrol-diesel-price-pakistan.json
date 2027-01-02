@@ -1,0 +1,36 @@
+{
+  "slug": "petrol-diesel-price-pakistan",
+  "category": "fuel",
+  "brands": [],
+  "announced": "2027-01-01",
+  "title": "Petrol and diesel prices in Pakistan: latest OGRA rates",
+  "seoTitle": "Petrol and Diesel Price in Pakistan, January 2027",
+  "description": "Petrol is Rs 308 per litre and diesel Rs 309 per litre in Pakistan from 1 to 4 January 2027. See recent OGRA changes and what a full tank costs.",
+  "lead": "Petrol costs Rs 308 per litre and high-speed diesel Rs 309 per litre. These rates started on 1 January 2027 and stay in place through 4 January.",
+  "body": [
+    "<p>The Oil and Gas Regulatory Authority (OGRA) raised petrol by Rs 2 and cut diesel by Rs 2 for 1 January. OGRA issued no new schedule that Friday because of a holiday in Singapore, so the same rates carry over from Saturday 2 January to Monday 4 January.</p>",
+    "<div class=\"table-scroll\"><table><thead><tr><th>Fuel</th><th>31 December 2026</th><th>1 to 4 January 2027</th><th>Change</th></tr></thead><tbody><tr><td>Petrol</td><td>Rs 306</td><td>Rs 308</td><td>+ Rs 2</td></tr><tr><td>High-speed diesel</td><td>Rs 311</td><td>Rs 309</td><td>− Rs 2</td></tr></tbody></table></div>",
+    "<h2>What a fill-up costs</h2>",
+    "<div class=\"table-scroll\"><table><thead><tr><th>Litres</th><th>Petrol at Rs 308</th><th>Diesel at Rs 309</th></tr></thead><tbody><tr><td>10</td><td>Rs 3,080</td><td>Rs 3,090</td></tr><tr><td>20</td><td>Rs 6,160</td><td>Rs 6,180</td></tr><tr><td>30</td><td>Rs 9,240</td><td>Rs 9,270</td></tr><tr><td>40</td><td>Rs 12,320</td><td>Rs 12,360</td></tr><tr><td>50</td><td>Rs 15,400</td><td>Rs 15,450</td></tr></tbody></table></div>",
+    "<h2>Why fuel prices change so often</h2>",
+    "<p>Pakistan used to review fuel prices every two weeks. After conflict in the Middle East began in February 2026 and oil prices became volatile, the government moved to weekly reviews and later to daily pricing. OGRA says it sets the rates under the pricing mechanism approved by the federal government.</p>",
+    "<p>Because rates can change from one day to the next, check the date at the top of this page. For the rate in force right now, see <a href=\"https://www.ogra.org.pk/\" target=\"_blank\" rel=\"noopener noreferrer\">OGRA</a>.</p>",
+    "<p>Fuel is only one running cost. The <a href=\"/guides/token-tax\">token tax guide</a> covers the yearly motor vehicle tax in each province.</p>"
+  ],
+  "sources": [
+    [
+      "Business Recorder, 1 January prices",
+      "https://www.brecorder.com/news/40456269/petrol-up-diesel-down-rs2-pe-litre"
+    ],
+    [
+      "Dawn, 2 to 4 January prices",
+      "https://www.dawn.com/news/2055238/govt-leaves-petrol-diesel-prices-unchanged"
+    ],
+    [
+      "Geo News",
+      "https://www.geo.tv/latest/673967-petroleum-rates-in-pakistan-today"
+    ]
+  ],
+  "published": "2027-01-02T18:30:00+05:00",
+  "updated": "2027-01-02T18:30:00+05:00"
+}

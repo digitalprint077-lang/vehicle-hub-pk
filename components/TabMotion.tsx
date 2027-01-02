@@ -28,6 +28,7 @@ function activeTab(nav: HTMLElement) {
   const province = /\/(?:provinces|punjab-excise|sindh-excise|kpk-excise|islamabad-excise|balochistan-excise|gilgit-excise|districts)$/i.test(path);
   const service = /\/(?:provinces|vehicle-verification|token-tax|smart-card|e-challan|ownership-transfer|buyer-checklist|vehicle-documents|cost-calculator)$/i.test(path);
   const guide =
+      /^\/news(\/|$)/.test(path) ||
     /\/(?:driving-licence|vehicle-verification|token-tax|smart-card|e-challan|districts|ownership-transfer|buyer-checklist|vehicle-documents|cost-calculator|how-it-works)$/i.test(path);
 
   const direct = [...nav.querySelectorAll<HTMLAnchorElement>(':scope > a')].find((link) => {
