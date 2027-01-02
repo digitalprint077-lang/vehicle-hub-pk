@@ -2,6 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import { TabMotion } from '@/components/TabMotion';
 import './globals.css';
 
+const googleTagId = 'GTM-KDHLJ9V3';
+
+const googleTagBoot = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 const themeBoot = `(function(){try{var t=localStorage.getItem('pei-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}try{if(localStorage.getItem('pei-lang')==='ur'){document.documentElement.lang='ur';document.documentElement.dir='rtl';}}catch(e){}try{if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('tab-motion');}}catch(e){}})();`;
 
 const assetBoot = `(function(){var key='vh-asset-reload';window.addEventListener('error',function(event){var target=event.target;if(!target||(target.tagName!=='SCRIPT'&&target.tagName!=='LINK'))return;var src=target.src||target.href||'';if(src.indexOf('/_next/static/')===-1)return;try{if(sessionStorage.getItem(key)==='1')return;sessionStorage.setItem(key,'1');}catch(e){}window.location.reload();},true);})();`;
@@ -27,6 +33,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId}`} />
+        <script dangerouslySetInnerHTML={{ __html: googleTagBoot }} />
         <meta name="theme-color" content="#038b45" />
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <script dangerouslySetInnerHTML={{ __html: assetBoot }} />
