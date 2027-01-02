@@ -69,15 +69,15 @@ ${items.map((item) => `        <a class="guide-row" href="${item.route}"><span>$
 }
 
 export function homeNews(items) {
-  return `<section class="home-section" aria-labelledby="news-title">
-      <div class="section-heading">
-        <p class="page-kicker">News</p>
-        <h2 id="news-title">Latest auto news</h2>
-        <p>Car price changes, new launches, fuel prices, and auto policy updates in Pakistan.</p>
-      </div>
-      ${rows(items.slice(0, 3))}
-      <p class="section-more"><a href="/news">See all auto news</a></p>
-    </section>`;
+  return items.slice(0, 3).map((item) => ({
+    href: item.route,
+    title: item.title,
+    text: item.description,
+    label: label(item),
+    date: day(item.updated),
+    dateText: longDate(item.updated),
+    image: item.image,
+  }));
 }
 
 function shell(template, main, side) {
